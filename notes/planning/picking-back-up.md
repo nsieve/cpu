@@ -36,6 +36,7 @@ To get the whole design back in my head before touching a wire:
 4. [memory_map.md](../hardware-design/memory_map.md) and [address_decoder.md](../hardware-design/address_decoder.md).
 5. The doc of each module in `hardware-design/` right before building it.
 6. [memory-strobes.md](../design-decisions/memory-strobes.md) before wiring the memory and the MMIO, because that's where the timing matters.
+7. [timing.md](../hardware-design/timing.md) before powering anything: the clock's high and low times, and the list of things to fix or measure.
 
 ## Parts
 

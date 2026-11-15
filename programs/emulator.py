@@ -376,6 +376,10 @@ def gen_step(cw):
 
     if on(cp.REG_LD):
         code.append("d = ir >> 8 & 7")
+        if on(cp.MEM_RD) and on(cp.nXYA_OE):
+            # X and Y are 74191s, transparent while they load (the whole low half of the clock): the
+            # byte that loads changes the address being read, so they end up with some other byte
+            code.append("if d >= 6: c.problem('X or Y loads from memory while XY is the address')")
         if on(cp.A_SEL):
             code.append("c.r[d] = res if d == 0 else dbus")
             desc.append("{r108} <- ALU")

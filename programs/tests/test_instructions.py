@@ -151,8 +151,9 @@ class TestLoadsAndStores(unittest.TestCase):
     def test_ld_st_xy(self):
         for i, r in enumerate(REGS):
             regs = {"X": 0x34, "Y": 0x56}
-            cpu = run(f"LD {r}, XY", regs=regs, ram={0x3456: 0x70 + i})
-            self.assertEqual(cpu.r[i], 0x70 + i)
+            if r not in ("X", "Y"):
+                cpu = run(f"LD {r}, XY", regs=regs, ram={0x3456: 0x70 + i})
+                self.assertEqual(cpu.r[i], 0x70 + i)
             regs[r] = regs.get(r, 0x80 + i)
             cpu = run(f"ST XY, {r}", regs=regs)
             self.assertEqual(cpu.ram[0x3456], regs[r])
@@ -193,6 +194,15 @@ class TestLoadsAndStores(unittest.TestCase):
                 self.assertEqual(cpu.ram[start], values[r], f"ST XY+, {r} at 0x{start:04X}")
                 self.assertEqual(cpu.r[6] << 8 | cpu.r[7], start + 1, f"ST XY+, {r} at 0x{start:04X}")
                 self.assertEqual(cpu.cycles - HALT_CYCLES, 2)
+
+    def test_ld_x_or_y_xy(self):
+        # X and Y are transparent while they load, and here they are also the address being read:
+        # the assembler rejects it, and the emulator reports it
+        for r in ("X", "Y"):
+            with self.assertRaises(em.assembler.AssemblerError):
+                em.assemble_source(f".ORG 0xC000\nLD {r}, XY")
+            with self.assertRaises(em.EmulatorError):
+                run(f".RAW 0x{0x06 << 11 | REGS.index(r) << 8:04X}", regs={"X": 0x34, "Y": 0x56}, ram={0x3456: 0x70})
 
     def test_ld_x_or_y_xy_plus(self):
         # X and Y can't load while XY counts: the assembler rejects it, and the emulator reports it

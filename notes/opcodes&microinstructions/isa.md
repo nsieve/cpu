@@ -139,6 +139,7 @@ Cycles count every microstep, including the fetch (step 0).
 - LDT A, XY: reads a table from the ROM. In step 1 only the IR's low byte loads from the ROM word at XY, so the opcode the control unit sees stays LDT's, and in step 2 that byte goes to A. XY must point into the ROM (0xC000-0xFFFF). The assembler's `.TABLE` directive writes one byte per word, with LDT's opcode (0xF8) in the high byte.
 - LDT A, XY+ does the same and then XY + 1, to read a table byte after byte. Its subOp is 2, so in step 2 A loads with `nA_LD` (`REG_LD` would load C, register 2).
 - Auto-increment (`ST XY+`, `ST MAR+`, `LD REG, XY+`, `LD REG, MAR+`, `LDT A, XY+`): the access uses the address from before, and the register counts on the clock edge at the end of the step, so the increment doesn't cost a cycle. `LD REG, XY+` only works with A-F, because X and Y can't load while XY counts (the assembler rejects `LD X, XY+` and `LD Y, XY+`). `ST XY+, X` and `ST XY+, Y` store the value from before the increment.
+- `LD REG, XY` only works with A-F too. X and Y are transparent while they load, and in `LD X, XY` and `LD Y, XY` they are also the address being read, so the byte that loads changes the address and they end up with some other byte. The assembler rejects both. More about this in `hardware-design/timing.md`.
 
 Open problems are in `planning/issues.md`.
 

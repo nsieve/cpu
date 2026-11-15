@@ -173,7 +173,7 @@ def gen_microcode():
                 if microstep == 1:
                     control_word |= (1 << PC_OE) | (1 << nMAR_OE) | (1 << MEM_RD) | (1 << REG_LD) | (1 << nMPC_RST)
 
-            elif base_opcode == 6:  # LD reg, XY
+            elif base_opcode == 6:  # LD reg, XY (A-F only: X and Y are transparent while they load, and XY is the address)
                 if microstep == 1:
                     control_word |= (1 << PC_OE) | (1 << nXYA_OE) | (1 << MEM_RD) | (1 << REG_LD) | (1 << nMPC_RST)
 

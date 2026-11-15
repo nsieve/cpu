@@ -28,6 +28,7 @@ Not bugs, these are on purpose (or the price of something else), but they're eas
 | `INC A` / `DEC A` need the immediate to be `0x00` | They add the IR's low byte. The assembler always leaves it at 0. |
 | `MOV X, SPH` / `MOV Y, SPL` | The subOp (6 and 7) doubles as the destination register, that's why they only work with X and Y. |
 | No `LD X, XY+` / `LD Y, XY+` | X and Y can't load while XY counts. |
+| No `LD X, XY` / `LD Y, XY` | X and Y are 74191s, transparent while they load (the whole low half of the clock), and here they are also the address being read: the byte that loads changes the address, and they end up with some other byte. `CPU.dig` does it too. The assembler rejects both and the emulator stops on them. See `hardware-design/timing.md`. |
 | No `POP XY` instruction | The register file's decoder only loads the register in `[10:8]`, so one instruction can't load both. `PUSH XY` / `POP XY` are pseudo-instructions. |
 
 ## Cleanup

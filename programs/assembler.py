@@ -220,6 +220,8 @@ def encode_instruction(mnemonic, tokens, symbol_table):
         if src == "MAR":
             return (0x05 << 11) | (r_dest << 8)
         elif src == "XY":
+            if tokens[0] in ["X", "Y"]:
+                raise SyntaxError(f"LD {tokens[0]}, XY doesn't exist: X and Y can't load from the address they point to")
             return (0x06 << 11) | (r_dest << 8)
         elif src == "XY+":
             if tokens[0] in ["X", "Y"]:
