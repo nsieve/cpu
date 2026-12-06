@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="830" viewBox="0 0 1290 830" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="1290" height="830" fill="#ffffff"/>
+<rect x="546.0" y="100" width="28" height="600" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="565" y="400.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#000000" transform="rotate(-90 565 400.0)">16-bit Address Bus</text>
+<rect x="886.0" y="100" width="28" height="600" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="905" y="400.0" text-anchor="middle" font-size="13" font-weight="normal" fill="#000000" transform="rotate(-90 905 400.0)">8-bit Data Bus</text>
+<rect x="605" y="110" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="144.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Program Counter</text>
+<rect x="605" y="194" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="228.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Stack Pointer</text>
+<rect x="605" y="278" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="312.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Memory Address Register</text>
+<rect x="605" y="362" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="396.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Jump Register</text>
+<rect x="605" y="446" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="480.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">X / Y Pointer Pair</text>
+<rect x="605" y="530" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="556.4225" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">RAM</text>
+<text x="730.0" y="573.2975" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">47.75 KB</text>
+<rect x="605" y="614" width="250" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="730.0" y="640.4225" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">MMIO</text>
+<text x="730.0" y="657.2975" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">0xBF00 - 0xBFFF</text>
+<path d="M 587.0 140.0 L 592.0 140.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="574.0,140.0 587.0,128.0 587.0,152.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="605,140.0 592.0,152.0 592.0,128.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 585.0 140.0 L 594.0 140.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 855 140.0 L 873.0 140.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="886.0,140.0 873.0,152.0 873.0,128.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 856.3 140.0 L 875.0 140.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 587.0 224.0 L 592.0 224.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="574.0,224.0 587.0,212.0 587.0,236.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="605,224.0 592.0,236.0 592.0,212.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 585.0 224.0 L 594.0 224.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 855 224.0 L 873.0 224.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="886.0,224.0 873.0,236.0 873.0,212.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 856.3 224.0 L 875.0 224.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 605 308.0 L 587.0 308.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="574.0,308.0 587.0,296.0 587.0,320.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 603.7 308.0 L 585.0 308.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 886.0 308.0 L 868.0 308.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="855,308.0 868.0,296.0 868.0,320.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 889.0 308.0 L 866.0 308.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 605 392.0 L 587.0 392.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="574.0,392.0 587.0,380.0 587.0,404.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 603.7 392.0 L 585.0 392.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 886.0 392.0 L 868.0 392.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="855,392.0 868.0,380.0 868.0,404.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 889.0 392.0 L 866.0 392.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 605 476.0 L 587.0 476.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="574.0,476.0 587.0,464.0 587.0,488.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 603.7 476.0 L 585.0 476.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 868.0 476.0 L 873.0 476.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="855,476.0 868.0,464.0 868.0,488.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="886.0,476.0 873.0,488.0 873.0,464.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 866.0 476.0 L 875.0 476.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 574.0 560.0 L 592.0 560.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="605,560.0 592.0,572.0 592.0,548.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 571.0 560.0 L 594.0 560.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 868.0 560.0 L 873.0 560.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="855,560.0 868.0,548.0 868.0,572.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="886.0,560.0 873.0,572.0 873.0,548.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 866.0 560.0 L 875.0 560.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 574.0 644.0 L 592.0 644.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="605,644.0 592.0,656.0 592.0,632.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 571.0 644.0 L 594.0 644.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 868.0 644.0 L 873.0 644.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="855,644.0 868.0,632.0 868.0,656.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="886.0,644.0 873.0,656.0 873.0,632.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 866.0 644.0 L 875.0 644.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<rect x="605" y="740" width="545" height="62" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="627" y="776" text-anchor="start" font-size="13.5" font-weight="normal" fill="#000000">I/O</text>
+<rect x="667" y="752" width="148" height="38" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="741.0" y="775.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Keyboard</text>
+<rect x="827" y="752" width="148" height="38" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="901.0" y="775.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">8 LEDs</text>
+<rect x="987" y="752" width="148" height="38" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="1061.0" y="775.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">SPI (MAX7219, OLED)</text>
+<path d="M 730.0 687.0 L 730.0 727.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="730,674 742.0,687.0 718.0,687.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="730,740 718.0,727.0 742.0,727.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 730.0 685.0 L 730.0 729.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<rect x="40" y="110" width="260" height="165" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="170" y="132" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Control Unit</text>
+<rect x="60" y="145" width="220" height="36" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="170.0" y="167.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Micro-Program Counter</text>
+<rect x="60" y="215" width="220" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="170.0" y="241.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Microcode EPROMs (3)</text>
+<path d="M 170 181 L 170 215" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#tip)"/>
+<path d="M 170 275 L 170.0 332.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="170,345 158.0,332.0 182.0,332.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 170.0 276.3 L 170.0 334.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="170" y="364" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Control Lines</text>
+<text x="170" y="380" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">(45, to every module)</text>
+<rect x="40" y="300" width="85" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="82.5" y="324.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Clock</text>
+<rect x="215" y="300" width="85" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="257.5" y="324.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Reset</text>
+<path d="M 82 300 L 82 275" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#tip)"/>
+<path d="M 257 300 L 257 275" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#tip)"/>
+<rect x="355" y="202" width="165" height="56" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="437.5" y="234.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Instruction Register</text>
+<path d="M 355 237 L 293.0 237.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="280,237 293.0,225.0 293.0,249.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 353.7 237.0 L 291.0 237.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="328" y="222" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#000000">Opcode</text>
+<path d="M 520 230 L 533.0 230.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="546.0,230 533.0,242.0 533.0,218.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 521.3 230.0 L 535.0 230.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 485 202 L 485 72 L 900 72 L 900.0 87.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="900,100 888.0,87.0 912.0,87.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 485.0 200.7 L 485 72 L 900 72 L 900.0 89.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="730" y="60" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">Immediate</text>
+<rect x="355" y="300" width="165" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="437.5" y="326.4225" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Program ROM</text>
+<text x="437.5" y="343.2975" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">16 KB</text>
+<path d="M 415 300 L 415.0 271.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="415,258 427.0,271.0 403.0,271.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 415.0 298.7 L 415.0 269.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="425" y="287" text-anchor="start" font-size="11.5" font-weight="normal" fill="#000000">Instruction</text>
+<path d="M 546.0 330 L 533.0 330.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="520,330 533.0,318.0 533.0,342.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 549.0 330.0 L 531.0 330.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<rect x="355" y="420" width="165" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="437.5" y="446.4225" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Address Buffers</text>
+<text x="437.5" y="463.2975" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">0x00 / 0xC000</text>
+<path d="M 520 450 L 533.0 450.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="546.0,450 533.0,462.0 533.0,438.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 521.3 450.0 L 535.0 450.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<rect x="355" y="540" width="165" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="437.5" y="574.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Address Decoder</text>
+<path d="M 546.0 570 L 533.0 570.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="520,570 533.0,558.0 533.0,582.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 549.0 570.0 L 531.0 570.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="437.5" y="622" text-anchor="middle" font-size="11.5" font-weight="normal" fill="#000000">RAM, ROM and MMIO selects</text>
+<rect x="945" y="110" width="200" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="1045.0" y="136.4225" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">General Purpose</text>
+<text x="1045.0" y="153.2975" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Registers B - F</text>
+<path d="M 932.0 140.0 L 927.0 140.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="945,140 932.0,152.0 932.0,128.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="914.0,140 927.0,128.0 927.0,152.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 934.0 140.0 L 925.0 140.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<rect x="945" y="230" width="200" height="56" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="1045.0" y="262.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Accumulator (A)</text>
+<path d="M 932.0 258.0 L 927.0 258.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="945,258 932.0,270.0 932.0,246.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="914.0,258 927.0,246.0 927.0,270.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 934.0 258.0 L 925.0 258.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<rect x="945" y="360" width="200" height="70" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="1045.0" y="399.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">ALU</text>
+<path d="M 995 286 L 995.0 347.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="995,360 983.0,347.0 1007.0,347.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 995.0 287.3 L 995.0 349.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 914.0 395 L 932.0 395.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="945,395 932.0,407.0 932.0,383.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 911.0 395.0 L 934.0 395.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 1145 395 L 1185 395 L 1185 258 L 1158.0 258.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="1145,258 1158.0,246.0 1158.0,270.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 1146.3 395.0 L 1185 395 L 1185 258 L 1156.0 258.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<text x="1195" y="330.5" text-anchor="start" font-size="11.5" font-weight="normal" fill="#000000">Result</text>
+<rect x="945" y="520" width="200" height="56" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="1045.0" y="552.86" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Status Register</text>
+<path d="M 932.0 548.0 L 927.0 548.0" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="945,548 932.0,560.0 932.0,536.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<polygon points="914.0,548 927.0,536.0 927.0,560.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 934.0 548.0 L 925.0 548.0" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 1045.0 430 L 1045.0 520" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#tip)"/>
+<text x="1053.0" y="479.0" text-anchor="start" font-size="11.5" font-weight="normal" fill="#000000">Z, C, N, V</text>
+<path d="M 1145 548 L 1250 548 L 1250 40 L 140 40 L 140 110" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter" marker-end="url(#tip)"/>
+<text x="730" y="33" text-anchor="middle" font-size="12" font-weight="normal" fill="#000000">Flags</text>
+</svg>

@@ -1,12 +1,8 @@
-# SFD-8
-
-(new name pending)
+# 8-bit CPU
 
 An 8-bit CPU designed from scratch and built entirely from 74HC logic chips.
 
-(the block diagram goes here once it's drawn, and later a photo of the breadboards. For now, the Digital screenshot:)
-
-<img src="notes/Attachments/cpu.png" alt="SFD-8 in Digital" width="900" />
+<img src="notes/Attachments/block_diagram.svg" alt="Block diagram" width="900" />
 
 ## Highlights
 
