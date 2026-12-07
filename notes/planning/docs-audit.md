@@ -1,6 +1,6 @@
 # Docs Audit
 
-Temporary (2026-10-25, updated 2026-10-31): delete it once everything here is fixed or decided. Fixed items get removed.
+Temporary (2026-10-25, updated 2026-10-31, README part on 2026-12-07): delete it once everything here is fixed or decided. Fixed items get removed.
 
 Every doc in `notes/` and the README, checked against the `.dig` files, `crom_programmer.py` and the assembler. Nothing was changed. Each item says what the doc says, what the circuit or the code does, and how it could be fixed. The kinds are:
 
@@ -24,15 +24,22 @@ These are the ones worth fixing next, because they say something the CPU doesn't
 
 Fine as they are: `isa.md` (the tests check the table), the two generated docs, `instregister.md`, `controlunit.md`, `address_buffers.md`, `address_decoder.md`, `memory_map.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
 
-Verification is missing from every module doc, but that one's easy now: each module has a test file in `digital/tests/`.
+Verification is missing from every module doc, but that one's easy now: each module has a test ## README.md
 
-## README.md
+Checked again on 2026-12-07, after the rewrite. Nothing to fix:
 
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Outdated | Highlights | 77 logic chips so far | The simulation has 80 74xx chips (whole chips per module, plus 7 generic gates). The real count, with gates shared between modules, will be lower | update the number, or say it's the simulation count |
+- The Overview table: 109 instructions in 29 opcodes (the `isa.md` table), 45 control bits on three EPROMs, up to 16 microsteps (the 74163), and the memory sizes (`memory_map.md`).
+- 84 logic chips: the 74xx chips in every subcircuit of `CPU.dig`, counted once per instance. The 7 generic gates in `CPU.dig`, `MAR.dig` and `SP.dig` aren't in that number yet, and the real count, with gates shared between modules, will be lower.
+- 2.3 cycles per instruction on average: what the emulator gives running `primes.asm` (2.28) and `fibonacci.asm` (2.35).
+- Every link and the block diagram point to files that exist.
 
-Checked and right: 72 instructions in 23 opcodes (the `isa.md` table), 43 control bits, up to 16 steps, most instructions in 2 cycles, the description of the fetch and the address bus sources, and the Running It steps (`gen_docs.py` does warn about `isa.md`, and the generated docs are up to date).
+Running It and the repository tree moved to `notes/running.md`. The steps are the same as before, and the generated docs are still up to date (`gen_docs.py` changes nothing).
+
+Not audited yet: `running.md`, which came after this audit (the steps are the old Running It, checked above).
+
+`hardware-design/timing.md` was checked on 2026-12-07 against the microcode: the 88 different control words and step 0 being the same word for every opcode and flag. The gating table and the delays weren't checked again.
+
+ted docs are up to date).
 
 ## Hardware Design
 

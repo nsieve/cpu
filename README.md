@@ -58,6 +58,7 @@ The SFD-8 is an accumulator machine: the [ALU](notes/hardware-design/alu.md) alw
 | [Address Buffers](notes/hardware-design/address_buffers.md)    | Hardwired `0x00` (zero page) and `0xC000` (reset vector)  |  Done   |
 | [Jump Register](notes/hardware-design/jump_register.md)        | High byte of a direct jump's target                       | Partial |
 | MMIO                                                           | Memory-mapped I/O registers                               |  To do  |
+| [Timing](notes/hardware-design/timing.md)                      | The whole CPU in time: the two clock halves, the fastest clock, what to measure | Done |
 
 Instruction set:
 
