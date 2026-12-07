@@ -1,8 +1,30 @@
 # 8-bit CPU
 
-An 8-bit CPU designed from scratch and built entirely from 74HC logic chips.
+An 8-bit CPU designed from scratch to be built from 74HC logic chips.
 
-<img src="notes/Attachments/block_diagram.svg" alt="Block diagram" width="900" />
+<img src="notes/Attachments/block_diagram.svg" alt="Block diagram" width="700" />
+
+The design is complete and verified in simulation. Next step is building in breadboards and testing it in an FPGA.
+
+## About the Project
+
+This isn't a textbook design, it's how I managed to think about a CPU under real constraints (chip count, breadboard size, etc). It was a mix of decisions most of which came from mistakes I made along the way, but in the end it proved to work.
+
+This project is also my Bachelor's Thesis, so this repository holds everything in order to document it.
+
+## Motivation
+
+> What I cannot create, I do not understand.
+>
+> — Richard Feynman
+
+I've always been fascinated by how computers work, and I could never wrap my head around how this almost alien-like technology was built by humans. So in 2025, when I took my first Digital Electronics class, I started going deeper and deeper into the world of microarchitecture.
+
+What started as "what is a logic gate?" and "how do you build an adder?" has led me, step by step, to several CPU designs, this one being the most personal.
+
+I couldn't have done this without the many people I've watched and the books I've read along the way. I want to thank [mattbatwings](https://github.com/mattbatwings), who inspired me to build my first computer in Minecraft, and [Ben Eater](https://github.com/beneater), who showed me how these computers can be brought to life on breadboards.
+
+Having built these, I still can't say I "know about computers". If anything, every step showed me how little I know, far more than I could have imagined when I started. But instead of discouraging me, that's what keeps me going. These projects gave me a foundation to build on, and a passion I would never have found if I hadn't gone looking for it on my own. Maybe that's part of what being alive is about: there's always something more to understand.
 
 ## Highlights
 
@@ -15,12 +37,6 @@ An 8-bit CPU designed from scratch and built entirely from 74HC logic chips.
 - I/O: keyboard, 8 LEDs and an SPI port (a MAX7219 7-segment display for now, an OLED later)
 - 84 logic chips in the simulation so far (plus RAM, ROM and the three EPROMs)
 - Designed and simulated in [Digital](https://github.com/hneemann/Digital), and being built on breadboards
-
-## About the Project
-
-This isn't a textbook design, and it isn't necessarily how a professional would do it. It's how I managed to think about a CPU coming from an electronics background, under real constraints: chip count, breadboard size, available parts, keeping it easy to program, and making it reliable enough to actually build. Many decisions here come from mistakes I made along the way, and the docs explain the why behind them.
-
-The SFD-8 is also my Bachelor's Thesis. This repository holds everything: the simulation, the documentation of every module, and the software to program it.
 
 ## Architecture
 
@@ -141,8 +157,6 @@ The whole datapath works in the simulation, and every instruction has its microc
 The CPU's architecture, circuits, instruction set and microcode are my own design. I used AI (Claude) as a tool for the parts outside the project's focus: writing and maintaining the assembler and other software tooling, helping track down bugs, and turning my explanations of each module into cleaner, better-structured documentation. Commits where AI was involved are marked as co-authored.
 
 ## Acknowledgments
-
-I want to start by thanking [mattbatwings](https://github.com/mattbatwings), who gave me the inspiration to attempt building my first computer in Minecraft. After that, [Ben Eater](https://github.com/beneater) was the one that showed me how these computers can be brought to life in breadboards.
 
 I also want to mention [Fadil](https://github.com/Fadil-1), from whom I got the idea to use an SPI OLED, and whose CPU showed me that it is possible to build an actual potent computer in breadboards.
 
