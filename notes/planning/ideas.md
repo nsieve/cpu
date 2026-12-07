@@ -4,6 +4,7 @@
 - Random numbers with a software generator (LFSR or xorshift, only needs shifts and XOR), seeded by reading the timer when the user presses the first key. This works if the timer is a free-running counter the program can read
 - 7-segment display for numbers: done in the simulation with a MAX7219 on the SPI port (model in `digital/max7219_sim.dig`, driver in `programs/lib/max7219.asm`). Still to decide if the real module goes on the breadboard
 - A Digital component for the SSD1306 OLED (and the MAX7219), as its own repo: nobody seems to have one, and it would let people test display code in the simulation. Either as a `.dig` model or as a Java plugin for Digital
+- An interactive web simulator, for when the project is finished: step through any program cycle by cycle, with the block diagram showing what moves where, and run programs without installing anything. Running the existing emulator and assembler in the browser with Pyodide keeps it from becoming one more copy of the CPU, and GitHub Pages can host it. Recording it would also give the GIFs for the README, like one of the fetch-execute overlap
 
 ## ISA Improvements
 
