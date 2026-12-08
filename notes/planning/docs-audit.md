@@ -23,11 +23,10 @@ On 2026-12-08 everything was checked again, after the ISA additions of 2026-11-0
 
 These are the ones worth fixing next, because they say something the CPU doesn't do:
 
-- `mar.md`: it says the MAR isn't programmer-visible (programs use it directly), that it's needed for 16-bit jumps (the direct ones use `J_REG` now) and lists a `JCC MAR` that doesn't exist.
 - `alu.md`: the accumulator has 2 output buffers, not 3, and the ALU result has no buffer to the data bus anymore.
 - `instructiondecoding.md`: the table still has the examples from before the redesign (`ADD R1, R2` with any destination, `INC R1`, `PUSH` with Rdst, 1-word `JZ 0x80`).
 
-Fine as they are: `isa.md`, `instregister.md` (the tests check the table), the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
+Fine as they are: `isa.md` (the tests check the table), `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
 
 Verification is missing from every module doc except `jump_register.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
 
@@ -91,14 +90,7 @@ It matches `J_REG.dig` and the microcode. Missing only the screenshot (to-do).
 
 ### mar.md
 
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Wrong | Overview | without the MAR the CPU couldn't do 16-bit jumps | The direct jumps use `J_REG` and the IR, and `JMP XY` uses XY. The MAR is for `JMP MAR`, `CALL MAR` and `RET` | say which jumps use it |
-| Wrong | Overview (second paragraph) and Design Justifications (last section) | the MAR isn't programmer-visible, the CPU uses it automatically, also for pseudoinstructions | Programs load and use it directly (`MOV MARL/MARH`, `LD`/`ST MAR`, `INC`/`DEC MAR`, `JMP`/`CALL MAR`). What's automatic is that `RET` overwrites it, and that's a native instruction, not a pseudoinstruction | rewrite both: it's programmer-visible, but it isn't a register-file register (it can't be a source or a destination of `MOV R1, R2`, and it has no path to the data bus) |
-| Wrong | Operations | `JCC MAR` uses `nMAR_OE` | There's no `JCC MAR` (`issues.md`). `nMAR_OE` is used by `LD`/`ST MAR` (and `MAR+`), `JMP MAR`, `CALL MAR`, `MOV SP, MAR`, and the last step of `RET` and `RETcc` | replace the row with those |
-| Missing | Operations | - | `LD REG, MAR+` and `ST MAR+, REG` use `nMAR_OE` + `nMAR_INC`. `RET` and `RETcc` load MARL and MARH from the stack, and `MOV MAR, SP` from the SP, so the MAR is lost after them | add them |
-| Wrong | Timing | the outputs only change on the rising edge | That's true when it counts. The load is asynchronous (74191), ORed with CLK, so a load happens while CLK is low (`74191-loadsync.md`, `MAR_tests.txt`) | add the load |
-| Missing | whole doc | - | The 2 generic OR gates of the load (a 7432 on the breadboard), and a chip table | template section 6 |
+Fixed on 2026-12-08 (what uses it, programmer-visible, the operations, the asynchronous load, the chip table). It matches `MAR.dig` and the microcode. Missing only Pinouts and Verification.
 
 ### program_counter.md
 
@@ -224,7 +216,7 @@ The 6 sections of `doc-template.md`: overview and pinouts, architecture, control
 | ---------- | :------: | :-----: | :----------: | :-----: | :----: | :----------: | :---------: |
 | `program_counter.md` | yes | no | yes | part | yes | no | no |
 | `stack_pointer.md` | yes | no | yes | yes | part | no | no |
-| `mar.md` | part | no | yes | part | part | no | no |
+| `mar.md` | yes | no | yes | yes | yes | no | yes |
 | `statreg.md` | yes | no | yes | yes | yes | no | no |
 | `alu.md` | part | no | yes | part | no | no | part |
 | `regfile.md` | part | no | part | no | no | no | part |
