@@ -19,16 +19,15 @@ It started with about 70 items. On 2026-10-31 these were fixed: the broken links
 On 2026-12-08 everything was checked again, after the ISA additions of 2026-11-07 (split flag and IR loads, `nA_LD`, the ALU buffer removed, shift into carry, `J_REG`). The module tests (`digital/tests/run_module_tests.py`) and `programs/tests` all pass, and `gen_docs.py` changes nothing, so the `.dig` files, the microcode and the generated docs agree with each other. What changed:
 
 - Fixed by the ISA changes: the `SHR_IN0` description in `crom_programmer.py` / `controlbits.md`, the ROR row in `alu.md` (the microcode sets `SHR_IN0` only when C = 1, so bit 7 really is the old C), `Cin = X` for the logic operations (they don't load C and V anymore, so it doesn't matter), the `to-do.md` pseudo-instructions line, and the free slots in `ideas.md` (the list is gone).
-- New problems the changes made: `alu.md` still has the ALU buffer to the data bus that was removed. (`statreg.md` and `instregister.md` had the old `nFL_LD` and `nIR_LD`, fixed on 2026-12-08.)
+- New problems the changes made: `statreg.md`, `instregister.md` and `alu.md` had the old signals and the removed ALU buffer (fixed on 2026-12-08), and `verification.md` still describes `ROR`, `POPF` and the logic operations' C and V as known bugs.
 
 These are the ones worth fixing next, because they say something the CPU doesn't do:
 
-- `alu.md`: the accumulator has 2 output buffers, not 3, and the ALU result has no buffer to the data bus anymore.
 - `instructiondecoding.md`: the table still has the examples from before the redesign (`ADD R1, R2` with any destination, `INC R1`, `PUSH` with Rdst, 1-word `JZ 0x80`).
 
 Fine as they are: `isa.md` (the tests check the table), `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
 
-Verification is missing from every module doc except `jump_register.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
+Verification is missing from every module doc except `jump_register.md` and `alu.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
 
 The README was checked on 2026-12-07, after the rewrite. Nothing to fix:
 
@@ -55,17 +54,7 @@ It matches `ADDR_DEC.dig` (the 3 equations, gate 3 of the 7400 free). Missing on
 
 ### alu.md
 
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Wrong | Overview, "Output path" | the ALU output also goes to a buffer that outputs to the data bus | That 74245 (and `nALU_OE`) was removed on 2026-11-07 (`alu-subops.md`). The result only goes into A, through the 74257 | "Connected to the second input of the mux in front of the accumulator (`A_SEL = 1`). It never goes to the data bus" |
-| Wrong | Overview, "Accumulator output" | the accumulator goes to 3 buffers: normal output, shift right, and roll right through carry | There are 2 buffers, both from the accumulator: A itself (`A_OE`) and the shifter (`nSHR_OE`). ROR uses the same shifter as SHR, with `SHR_IN0` as bit 7 | "2 buffers to the data bus: A itself (`A_OE`) and A shifted right (`nSHR_OE`), which SHR and ROR share" |
-| Wrong | Datapath Routing, Output Bus Source column | the source of the ALU operations is the 74382 outputs | The result goes into A, it never goes to the bus (same as the first row) | rename the column to "Result goes to" and write "A (through the 74257)" |
-| Outdated | 74382 table | ADI, CPI, ANI | The ISA calls them `ADD A, Imm`, `CP A, Imm`, `AND A, Imm` (old mnemonics) | rename |
-| Unclear | Datapath Routing, INC/DEC row | B-input source: force 0 | Nothing forces it: the IR puts its low byte on the data bus (`nIRD_OE`), and the assembler leaves it at `0x00` (`issues.md` has it as a limitation) | "the IR's low byte (0x00)" |
-| Unclear | Datapath Routing, ROR row | Shift MUX (D7) driven to `C_FLAG` | Right in effect, but there's no wire from C: bit 7 is `SHR_IN0`, and the microcode sets it only when C = 1 (C is part of the microcode address) | "`SHR_IN0`, set by the microcode when C = 1" |
-| Missing | Flags | - | After a subtraction (and CP), C = 1 means no borrow (A >= B unsigned), because the 74382 does A + NOT(B) + 1. That's what `JC`/`JNC` see | add it |
-| Missing | Flags | - | The logic operations (AND, OR, XOR) only load Z and N (`nFLZN_LD`), C and V keep their value. The arithmetic ones and CP load all 4 | add it |
-| Missing | whole doc | - | The accumulator (two 74173, cleared by `RST`), the 74257 input mux (`A_SEL`), A loading with `A_LD` (from the register file's decoder) or `nA_LD` (the ALU operations, straight from the control unit), `A_LD`/`A_OE` being active low, a pin table and a chip table | template sections 1, 3 and 6 |
+Rewritten on 2026-12-08: the 2 buffers, no ALU buffer to the bus, the mnemonics, INC/DEC and ROR, the flags (no borrow, logic operations only load Z and N), the accumulator and the load AND, a pin table, a block diagram (`notes/diagrams/alu.py`), the circuit exported from `ALU.dig`, Timing, Verification and the chip table. The old `alu_abs.png` and `alu_ics.png` were deleted.
 
 ### regfile.md
 
@@ -206,7 +195,10 @@ Up to date: since the jump register, only `RET` and `RETcc` lose the MAR, and th
 
 ### verification.md
 
-It matches the tools.
+| Kind | Where | It says | The circuit / code | Fix |
+| ---- | ----- | ------- | ------------------ | --- |
+| Outdated | Python Tests (`test_instructions.py`) | the known bugs (`ROR`, `POPF`, C and V after the logic operations) are marked as expected failures | All three were fixed on 2026-11-04 and 2026-11-07, and no test has an expected-failure marker anymore | remove the sentence about the markers |
+| Outdated | What They Found, last paragraph | the Digital tests confirm the known bugs | Same: they're fixed, and `check_cpu.py` matches the emulator with the fixes | remove the paragraph |
 
 ## Template Sections per Module
 
@@ -218,7 +210,7 @@ The 6 sections of `doc-template.md`: overview and pinouts, architecture, control
 | `stack_pointer.md` | yes | no | yes | yes | part | no | no |
 | `mar.md` | yes | no | yes | yes | yes | no | yes |
 | `statreg.md` | yes | no | yes | yes | yes | no | no |
-| `alu.md` | part | no | yes | part | no | no | part |
+| `alu.md` | yes | yes | yes | yes | yes | yes | yes |
 | `regfile.md` | part | no | part | no | no | no | part |
 | `address_decoder.md` | yes | part | yes | - | no | no | part |
 | `address_buffers.md` | yes | yes | yes | yes | no | no | yes |
@@ -228,4 +220,4 @@ The 6 sections of `doc-template.md`: overview and pinouts, architecture, control
 | `jump_register.md` | yes | yes | part (no screenshot) | yes | yes | yes | yes |
 | MMIO | no doc yet | | | | | | |
 
-Verification is missing everywhere except `jump_register.md`, but now it's an easy one: every module has its test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`. Most docs also lack a pin table, which `digital/tests/` can help with too: the header line of each test file lists every pin of the module.
+Verification is missing everywhere except `jump_register.md` and `alu.md`, but now it's an easy one: every module has its test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`. Most docs also lack a pin table, which `digital/tests/` can help with too: the header line of each test file lists every pin of the module.
