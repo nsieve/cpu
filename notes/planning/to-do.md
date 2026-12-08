@@ -43,7 +43,7 @@ In Digital.
 - new docs: the MMIO, the clock, the PS/2 keyboard, the SPI shifter and the timer
 - a design-decisions doc for the I/O choices (PS/2 shifted in by hardware, the SPI shifter, the timer instead of the stop button)
 - `reset.md`: the power-on reset is decided now, not an idea anymore
-- `instregister.md` and `statreg.md` with the split loads (and in `statreg.md`, the pushed byte is now `0000VCNZ`, C and N swapped compared to the microcode address), and a design-decisions doc for `LDT` and the split IR load (why the opcode can't change in the middle of an instruction)
+- a design-decisions doc for `LDT` and the split IR load (why the opcode can't change in the middle of an instruction). `instregister.md` has a short version under Design Justifications
 - design-decisions docs for past changes:
 	- the memory map: RAM first (for the zero page) instead of ROM first, and the address decoder redesign
 	- the power-on race conditions
