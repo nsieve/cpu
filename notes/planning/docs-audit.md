@@ -21,11 +21,9 @@ On 2026-12-08 everything was checked again, after the ISA additions of 2026-11-0
 - Fixed by the ISA changes: the `SHR_IN0` description in `crom_programmer.py` / `controlbits.md`, the ROR row in `alu.md` (the microcode sets `SHR_IN0` only when C = 1, so bit 7 really is the old C), `Cin = X` for the logic operations (they don't load C and V anymore, so it doesn't matter), the `to-do.md` pseudo-instructions line, and the free slots in `ideas.md` (the list is gone).
 - New problems the changes made: `statreg.md`, `instregister.md` and `alu.md` had the old signals and the removed ALU buffer (fixed on 2026-12-08), and `verification.md` still describes `ROR`, `POPF` and the logic operations' C and V as known bugs.
 
-These are the ones worth fixing next, because they say something the CPU doesn't do:
+Nothing left says something the CPU doesn't do, apart from the timing of `stack_pointer.md` (the load) and a few details. The rest is missing sections and small fixes.
 
-- `instructiondecoding.md`: the table still has the examples from before the redesign (`ADD R1, R2` with any destination, `INC R1`, `PUSH` with Rdst, 1-word `JZ 0x80`).
-
-Fine as they are: `isa.md` (the tests check the table), `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
+Fine as they are: `isa.md` (the tests check the table), `instructiondecoding.md`, `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
 
 Verification is missing from every module doc except `jump_register.md` and `alu.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
 
@@ -125,15 +123,7 @@ The table is checked by `programs/tests/test_microcode.py`: every opcode slot is
 
 ### instructiondecoding.md
 
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Wrong | table, Dual Register | `ADD R1, R2`, Rdst = target | The ALU operations always write A, and since 2026-11-07 their `[10:8]` is the operation (0 ADD ... 7 CP), not a register: A loads with `nA_LD`, which skips the register file's decoder. The dual-register instruction with a free destination is `MOV R1, R2` | `MOV R1, R2` here, and a new row for the ALU operations: `ADD A, R2`, `[10:8]` = the operation, `[7:5]` = Rsrc (or `[7:0]` = Imm / zero-page address) |
-| Wrong | table, Single-Register | `INC R1`, `PUSH R2`, Rdst = target | `INC` only exists for A, XY, MAR and SP. `PUSH` takes its register from `[7:5]` (Rsrc), `POP` from `[10:8]` (Rdst) | `POP R1` (Rdst) and `PUSH R2` (Rsrc) |
-| Outdated | table, Conditional Jump | `JZ 0x80`, Imm = target address | Since the redesign the direct jumps are 2 words: word 1 has the high byte of the target in `[7:0]`, word 2 the low byte (`jumps.md`). There's also `JCC XY`, with no immediate | update the row, and add `JCC XY` |
-| Unclear | table, No-operand | `NOP`, `HALT` use the 8-bit opcode | `NOP` is a pseudo-instruction (`MOV A, A`, opcode `0x01`) | use `HALT` and `RET` |
-| Missing | bit encoding | - | `ST Imm, REG` takes its register from `[10:8]` (through the `SRC_SEL` mux), because `[7:5]` are part of the zero-page address. And the zero-page instructions use `[7:0]` as the address | add a zero-page row (`LD REG, Imm` / `ST Imm, REG`) |
-| Missing | first paragraphs | IRLB outputs to the data bus | It can also go to the address bus (`nIRA_OE`, zero page and the last step of the direct jumps) | add it |
-| Missing | third paragraph | the sub-ops are used by the instructions without registers, the conditional jumps and the MAR | Since 2026-11-07 the ALU operations use them too (`alu-subops.md`) | add them |
+Rewritten on 2026-12-10: the fields, the subOps (with the ALU operations), the registers and the source mux, the low byte going to the address bus too, an instruction formats table with the current encoding (2-word direct jumps, zero page, stores with Rsrc), and a new diagram (`notes/diagrams/instdec.py`).
 
 ### controlbits.md and instructionset_extended.md
 
