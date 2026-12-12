@@ -6,7 +6,7 @@
 
 The register file always decodes the source register from bits `[7:5]` of the instruction (the destination comes from `[10:8]`). The problem is that in a zero-page store, the whole lower byte `[7:0]` is the address, so bits `[7:5]` are part of the address, not a register. The assembler was putting the register in `[10:8]`, but that field was only used for loading, not for outputting. So, for example, `ST 0x45, B` would actually output register `010` (from the address `0x45` = `0100 0101`), which is C, and not B.
 
-This doesn't happen with the loads (`LD Imm, REG`) because those use the destination field `[10:8]`, which is free.
+This doesn't happen with the loads (`LD REG, Imm`) because those use the destination field `[10:8]`, which is free.
 
 The microcode alone can't fix this, because the bits that go into the decoder come straight from the instruction register, so there is no way to change which bits it reads without new hardware.
 
@@ -45,6 +45,6 @@ In `ST Imm, REG`, the microcode activates `REG_OE` together with `SRC_SEL`, so t
 | 0     | MEM_RD, nIRH_LD, nIRL_LD                                            |
 | 1     | PC_INC, PC_OE, nIRA_OE, nHBA_OE, MEM_WR, REG_OE, SRC_SEL, nMPC_RST  |
 
-Now `LD Imm, REG` and `ST Imm, REG` have the same encoding: the register in `[10:8]` and the address in `[7:0]`.
+Now `LD REG, Imm` and `ST Imm, REG` have the same encoding: the register in `[10:8]` and the address in `[7:0]`.
 
 The mux adds some delay on the path of the register file (around 15-25 ns for a 74HC157), but the EPROMs before it already take more than 100 ns, and on the breadboard the clock period will be much longer than that, so it doesn't matter.

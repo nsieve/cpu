@@ -48,6 +48,8 @@ During the reset, this buffer drives `0xC000` onto the address bus, and the PC l
 | `nHBA_OE` | LOW          | Drives `0x00` onto the upper byte of the address bus |
 | `nRST`    | LOW          | Drives `0xC000` onto the address bus                 |
 
+`nRST` and `nHBA_OE` must never be low at the same time: both buffers would drive the upper byte (`0xC0` and `0x00`). In the CPU it can't happen, because during the reset the EPROMs are off and the pull-up keeps `nHBA_OE` high. In Digital, a short like that at start-up leaves the simulation stuck, which the module tests found (`digital/tests/addr_buffer_tests.txt`).
+
 ## Physical TTL Mapping
 
 | Part                | Chip            | Quantity |

@@ -99,9 +99,9 @@ Turning off the EPROMs during the reset means no control bit can be active, from
 
 Without the 7474, the reset could start or end in the middle of a step, and I had to follow a specific order with the button and the clock. With it, the order doesn't matter anymore.
 
-## Idea: Power-on Reset
+## Power-on Reset
 
-For the breadboard, the CPU could reset itself when it's powered on, with a resistor, a capacitor and a Schmitt-trigger inverter (74HC14) in front of `RST_IN`:
+On the breadboard, the CPU resets itself when it's powered on, with a resistor, a capacitor and a Schmitt-trigger inverter (74HC14) in front of `RST_IN`:
 
 ```
 VCC ──┤├── node ──┬── 74HC14 ── RST_IN (7474 /PRE1)
@@ -115,7 +115,9 @@ button: from node to VCC
 
 At power-on the capacitor is empty, so the node starts at VCC and the CPU is in reset. As the capacitor charges, the node falls, and when it crosses the threshold of the Schmitt trigger, the reset ends cleanly (about 0.1 s with 10k and 10µF). The button goes from the node to VCC, so it also gets debounced: pressing it sets the node to VCC right away, and releasing it lets it fall slowly, so the bounces don't do anything.
 
-I'm not sure I want it, though. I might not want the CPU to start running as soon as it gets +5V, and prefer to press the button myself. Without it, I still need to debounce the button on the breadboard, although the synchronizer already makes a bouncing button harmless (it only extends the reset a little).
+So the CPU starts running the program as soon as it gets +5V, and the button still works the same way to reset it again later.
+
+The simulation already does this: in `CPU.dig` the button is ANDed with Digital's Reset component, which keeps `RST_IN` low while the simulation starts, so the CPU resets itself every time the simulation starts. The RC and the 74HC14 do the same thing on the breadboard.
 
 ## Physical TTL Mapping
 
@@ -126,5 +128,6 @@ I'm not sure I want it, though. I might not want the CPU to start running as soo
 | Micro-PC clear            | 1 AND (7408)            | shared |
 | Control line pulls        | resistor networks (41 lines) | 5-6 |
 | Reset Buffer              | 74245 (see `address_buffers.md`) | 2 |
+| Power-on reset            | 74HC14 (1 of its 6 inverters), a resistor and a capacitor | 1 |
 
-The gates are shared with other modules on the breadboard, so they're not counted as full chips here. No inverters are needed: the 7474 outputs both `RST` and `nRST`, so every module takes the polarity it needs straight from it.
+The gates are shared with other modules on the breadboard, so they're not counted as full chips here. Apart from the 74HC14 of the power-on reset, no inverters are needed: the 7474 outputs both `RST` and `nRST`, so every module takes the polarity it needs straight from it.

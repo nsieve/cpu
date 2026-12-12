@@ -89,4 +89,4 @@ The rule is that `[10:8]` can be a sub-op in any instruction that doesn't use `R
 
 One control bit and one AND gate in front of A's load enable. The gate adds around 10-20 ns on that path, but the EPROMs before it already take more than 100 ns, and the 74173 only looks at its load enable on the clock edge, so it doesn't matter.
 
-The ALU result doesn't go to the data bus at all. The 74245 that could put it there (with `nALU_OE`) was never used by the microcode, and it couldn't be: the ALU's B input reads the data bus, so putting the result on it makes a loop. Removing it saved a chip and a control bit, so the CPU still has 43 control bits in total.
+The ALU result doesn't go to the data bus at all. The 74245 that could put it there (with `nALU_OE`) was never used by the microcode, and it couldn't be: the ALU's B input reads the data bus, so putting the result on it makes a loop. Removing it saved a chip and a control bit, so the CPU still had 43 control bits in total (45 now, after the two of the jump register).

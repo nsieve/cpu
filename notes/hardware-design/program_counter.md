@@ -29,14 +29,23 @@ At first these were XOR gates, which only worked if the microcode wasn't using `
 | --------- | ------------ | -------------------------------------------------- |
 | `PC_INC`  | HIGH         | Enables incrementing on the 74161s                 |
 | `nPC_LD`  | LOW          | Enables parallel load into the PC from address bus |
-| `PC_OE`   | *HIGH        | Drives the PC onto the address bus                 |
+| `PC_OE`   | *HIGH        | 1 = the PC stops driving the address bus           |
 | `nPCL_OE` | LOW          | Outputs the PCL onto the data bus                  |
 | `nPCH_OE` | LOW          | Outputs the PCH onto the data bus                  |
 | `RST`     | HIGH         | Forces PC load from vector and disables output     |
 
-_*note: the `PC_OE` is active LOW, but for the sake of convenience it's put as active high. It's done that way so that the microprogrammer doesn't need to activate it on every "normal" instruction_
+_*note: `PC_OE` goes to the active-low OE of the 74245s, so while it's 0 (the default) the PC drives the address bus, and a 1 disconnects it. It's done that way so that the microprogrammer doesn't need to activate it on every "normal" instruction, only on the ones that put another address on the bus._
 
 ### Operations
+
+| Operation                                                    | Signals triggered                  |
+| ------------------------------------------------------------ | ---------------------------------- |
+| Fetch (step 0)                                               | none: the PC drives the address bus by default |
+| Step 1 of almost every instruction (see `design-decisions/fetch-execute-overlap.md`) | `PC_INC`             |
+| Memory access with another address (MAR, XY, SP, zero page) | `PC_OE`                            |
+| Jumps (`JMP MAR`, `JMP XY`, `JCC XY`, the last step of the direct jumps and of `RET`) | `PC_OE`, `nPC_LD` |
+| `CALL` (pushing the return address)                          | `nPCH_OE`, then `nPCL_OE`          |
+| Reset                                                        | `RST` (loads `0xC000`, see `reset.md`) |
 
 ## Timing, Latches & Critical Paths
 

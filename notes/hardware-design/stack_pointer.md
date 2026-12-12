@@ -32,9 +32,12 @@ As seen in the diagram, x4 74191 (4-bit Synchronous Up/Down Binary Counters) and
 | `nSPH_OE` | LOW          | Drives SPH onto the Data bus                            |
 ## Timing, Latches & Critical Paths
 
-The 74191 is a fully synchronous edge-triggered counter, and its outputs transition ONLY on the rising edge of the clock input.
-Now, the difference in execution cycles between `PUSH` and `POP` operations can be explained this way:
-### PUSH (1 Cycle)
+When counting, the 74191 is a fully synchronous edge-triggered counter, and its outputs transition ONLY on the rising edge of the clock input.
+
+The load is different, because the 74191's load is asynchronous. `nSP_LD` (`MOV SP, MAR` and `MOV SP, XY`, which load the SP from the address bus) is ORed with the clock, so the SP only loads while the clock is low, in the second half of the step, and keeps whatever was on the address bus when the clock goes back high. More about this in `design-decisions/74191-loadsync.md`.
+
+Now, the difference in execution cycles between `PUSH` and `POP` operations can be explained this way. (These are the steps after the fetch: `isa.md` counts the fetch too, so there `PUSH` takes 2 cycles and `POP` 3.)
+### PUSH (1 Step)
 
 The Stack Pointer points to the top of the stack (`0xBAFF`) and, on a single cycle, the RAM stores the current information from a register that is on the data bus on the current address the SP is pointing to, which is then decremented.
 
@@ -45,7 +48,7 @@ This only works because `MEM_WR` is gated with the clock, so the write ends righ
 
 <img src="../Attachments/sp_vw.png" alt="Stack Pointer" width="400" />
 
-### POP (2 Cycles)
+### POP (2 Steps)
 
 The Stack Pointer is first pointing to the next address to be pushed, so the first thing that must be done is increment the SP, and on the next cycle, the RAM is read and copied to a register. That means the stack is LIFO (Last-in-First-Out).
 

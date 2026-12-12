@@ -56,7 +56,7 @@ python3 -m unittest discover -s programs/tests -v
 
 They take about 3 seconds, and only need Python.
 
-- `test_instructions.py`: every instruction, with edge cases and random values, compared with a model of the ISA written from `isa.md` (not from the microcode): the result, the flags and the cycles. The known bugs from `planning/issues.md` (`ROR`, `POPF`, and C and V after the logic operations) are marked as expected failures. When one gets fixed, its test shows up as an "unexpected success", and the marker can go.
+- `test_instructions.py`: every instruction, with edge cases and random values, compared with a model of the ISA written from `isa.md` (not from the microcode): the result, the flags and the cycles. If a bug ever has to stay for a while, its test can be marked as an expected failure, and when it gets fixed it shows up as an "unexpected success", so the marker can go.
 - `test_microcode.py`: `eprom1-3.hex` and the three ROMs inside `CTRLUNIT.dig` hold what `crom_programmer.py` makes (Digital keeps its own copy of the ROM data, so it has to be reloaded after every change), every instruction ends, no step drives a bus twice, and the instruction table of `isa.md` has every opcode slot with the right opcode, subOp and cycles.
 - `test_programs.py`: every program in `programs/` runs to the end with the right result, and also with random RAM and registers at the start.
 
@@ -103,8 +103,6 @@ Everything matches cycle by cycle, including all 1,640,550 cycles of `primes.asm
 - The keyboard lost keys. When a fetch came right after a write to the MMIO (like every `ST XY` to `SPI_OUT`), `MEM_RD` turned on while the address bus still pointed to the MMIO, so the MMIO decoder could select the keyboard with a read going on, and every glitch on `KB_EN` took a key out of the buffer. The fix was gating `MEM_RD` and `MEM_WR` with the clock (`nMEM.dig`, see `design-decisions/memory-strobes.md`).
 
 Because of that gating, `CpuTrace.java` samples the data bus in the second half of each cycle (`CLK` low), when the memory drives it, and everything else right after the rising edge. It also clears the RAM after the reset: while Digital settles the circuit at power-up, the clock starts low, so the strobes are let through, and a glitch on `MEM_WR` sometimes writes a random byte (not in every run). On the real CPU the RAM is random at power-on anyway, and the reset button can't cause it, because the EPROMs are off during the reset.
-
-They also confirm the known bugs: `ROR` does the same as `SHR`, `POPF` always loads `Z C - V` (the flags of the ALU's clear operation), and the logic operations overwrite C and V.
 
 ## When Something Changes
 

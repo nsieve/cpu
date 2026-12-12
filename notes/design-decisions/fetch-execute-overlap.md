@@ -34,7 +34,7 @@ Some examples comparing both CPUs:
 | Instruction      | CPUv3 | SFD-8 |
 | ---------------- | ----- | ----- |
 | `MOV reg, imm8`  | 3     | 2     |
-| `LD reg, [XY]`   | 3     | 2     |
+| `LD reg, XY`     | 3     | 2     |
 | `PUSH reg`       | 3     | 2     |
 | `POP reg`        | 4     | 3     |
 
