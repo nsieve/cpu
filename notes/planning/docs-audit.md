@@ -1,6 +1,6 @@
 # Docs Audit
 
-Temporary (2026-10-25, updated 2026-10-31, README part on 2026-12-07, everything re-checked on 2026-12-08): delete it once everything here is fixed or decided. Fixed items get removed.
+Temporary (2026-10-25, updated 2026-10-31, README part on 2026-12-07, everything re-checked on 2026-12-08, fixes on 2026-12-12): delete it once everything here is fixed or decided. Fixed items get removed.
 
 Every doc in `notes/` and the README, checked against the `.dig` files, `crom_programmer.py` and the assembler. Nothing was changed. Each item says what the doc says, what the circuit or the code does, and how it could be fixed. The kinds are:
 
@@ -19,13 +19,15 @@ It started with about 70 items. On 2026-10-31 these were fixed: the broken links
 On 2026-12-08 everything was checked again, after the ISA additions of 2026-11-07 (split flag and IR loads, `nA_LD`, the ALU buffer removed, shift into carry, `J_REG`). The module tests (`digital/tests/run_module_tests.py`) and `programs/tests` all pass, and `gen_docs.py` changes nothing, so the `.dig` files, the microcode and the generated docs agree with each other. What changed:
 
 - Fixed by the ISA changes: the `SHR_IN0` description in `crom_programmer.py` / `controlbits.md`, the ROR row in `alu.md` (the microcode sets `SHR_IN0` only when C = 1, so bit 7 really is the old C), `Cin = X` for the logic operations (they don't load C and V anymore, so it doesn't matter), the `to-do.md` pseudo-instructions line, and the free slots in `ideas.md` (the list is gone).
-- New problems the changes made: `statreg.md`, `instregister.md` and `alu.md` had the old signals and the removed ALU buffer (fixed on 2026-12-08), and `verification.md` still describes `ROR`, `POPF` and the logic operations' C and V as known bugs.
+- New problems the changes made: `statreg.md`, `instregister.md` and `alu.md` had the old signals and the removed ALU buffer (fixed on 2026-12-08), and `verification.md` still described `ROR`, `POPF` and the logic operations' C and V as known bugs (fixed on 2026-12-12).
 
-Nothing left says something the CPU doesn't do, apart from the timing of `stack_pointer.md` (the load) and a few details. The rest is missing sections and small fixes.
+On 2026-12-12 these were fixed: the `nRST`/`nHBA_OE` note in `address_buffers.md`, the `PC_OE` row and the Operations of `program_counter.md`, the load timing and the steps of `stack_pointer.md`, the power-on reset in `reset.md`, the details in the design decisions, and the old bugs in `verification.md`.
 
-Fine as they are: `isa.md` (the tests check the table), `instructiondecoding.md`, `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md` and `instruction-set-redesign.md`. `st-zeropage.md` and `fetch-execute-overlap.md` only have a syntax detail each.
+Nothing left says something the CPU doesn't do. What's left is missing sections and chip tables.
 
-Verification is missing from every module doc except `jump_register.md` and `alu.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
+Fine as they are: `isa.md` (the tests check the table), `instructiondecoding.md`, `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md`, `instruction-set-redesign.md`, `address_buffers.md`, `reset.md`, `verification.md` and every design-decisions doc.
+
+Verification is missing from every module doc except `jump_register.md`, `alu.md` and `regfile.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
 
 The README was checked on 2026-12-07, after the rewrite. Nothing to fix:
 
@@ -40,11 +42,7 @@ Not audited yet, because they came after this audit: `running.md` (the steps are
 
 ### address_buffers.md
 
-Everything matches `addr_buffer.dig` (3 74245, the values, the enables, `AB_L` passing straight through).
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Missing | Control Signals | - | `nRST` and `nHBA_OE` must never be low at the same time: both buffers would drive the high byte (`0xC0` and `0x00`). In the CPU it can't happen, because during the reset the control ROMs are off and the pull-up keeps `nHBA_OE` high. In Digital, the module tests found that a short like that at start-up leaves the simulation stuck | add a line about it |
+Everything matches `addr_buffer.dig` (3 74245, the values, the enables, `AB_L` passing straight through). Missing only Timing and Verification.
 
 ### address_decoder.md
 
@@ -56,12 +54,7 @@ Rewritten on 2026-12-08: the 2 buffers, no ALU buffer to the bus, the mnemonics,
 
 ### regfile.md
 
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Outdated | second paragraph | `[7:5]` goes to the source decoder | Since the `ST zp` change, a 74157 in front of the source decoder picks `[7:5]` or `[10:8]` with `SRC_SEL` | mention the mux (it's explained in `st-zeropage.md`) |
-| Missing | XY | - | X and Y load asynchronously (74191), so their load is ORed with CLK (the 7432), like the MAR and SP (`74191-loadsync.md`) | add it |
-| Missing | whole doc | - | `RST` clears B-F (the 74173 reset pins) but not X and Y. The two 74138 decoders with `REG_LD_EN`/`REG_OE_EN`, and the pins | template sections 1, 3, 4 and 6 |
-| Unclear | ICs Logic | the 74191 pairs use 2 74245 | It's 2 per register: X and Y each have one 74245 to the data bus and one to the address bus (4 in total) | "two each" |
+Rewritten on 2026-12-12: the decoders and their enables (with the 7404 that could go), the source mux, B-F with their reset, X and Y with the counter chain, the 4 buffers, the asynchronous load ORed with CLK, a pin table, the operations, Timing, Verification, the chip table, a block diagram (`notes/diagrams/regfile.py`) and the circuit exported from `RFILE.dig` (the old `rfile.png` was deleted). It matches `RFILE.dig` and the microcode.
 
 ### controlunit.md
 
@@ -83,16 +76,12 @@ Fixed on 2026-12-08 (what uses it, programmer-visible, the operations, the async
 
 | Kind | Where | It says | The circuit / code | Fix |
 | ---- | ----- | ------- | ------------------ | --- |
-| Unclear | Control Signals | `PC_OE`: drives the PC onto the address bus | `PC_OE` = 1 takes the PC off the address bus (it drives it by default), so the row says the opposite of what a 1 does, even with the note | "1 = the PC stops driving the address bus" |
-| Missing | Operations | (empty heading) | - | fill it in or remove it |
 | Missing | whole doc | - | A chip table: 4 74161, 4 74245, and one gate each of a 7408 and a 7432 | template section 6 |
 
 ### stack_pointer.md
 
 | Kind | Where | It says | The circuit / code | Fix |
 | ---- | ----- | ------- | ------------------ | --- |
-| Wrong | Timing | the 74191 only changes on the rising edge | That's the counting. The load (`MOV SP, MAR` / `MOV SP, XY`, from the address bus) is asynchronous, ORed with CLK, so it happens while CLK is low (`74191-loadsync.md`) | add the load |
-| Unclear | PUSH (1 cycle), POP (2 cycles) | 1 and 2 cycles | Those are the steps after the fetch. With the fetch, like `isa.md` counts them, it's 2 and 3 | say "steps", or 2 and 3 cycles |
 | Missing | whole doc | - | A chip table (4 74191, 4 74245, and the generic OR of the load, a 7432 on the breadboard) | template section 6 |
 
 ### statreg.md
@@ -105,11 +94,7 @@ Fixed on 2026-12-08 (the split load, the two 74173, the bit order, no reset). It
 
 ### reset.md
 
-Everything else matches: the 7474 synchronizer (the module test checks the press, the hold, the release and a short press), the PC gates, the control unit, and the table of inactive EPROM words.
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Outdated | Idea: Power-on Reset | it's only an idea, and "I'm not sure I want it" | It was decided on 2026-11-08 (`to-do.md`). And in `CPU.dig` the button is already ANDed with Digital's Reset component, which keeps `RST_IN` low while the simulation starts, so the simulation already resets itself at power-on | rename it to "Power-on Reset", drop the last paragraph, and say the RC + 74HC14 does on the breadboard what Digital's Reset does in the simulation |
+Everything matches: the 7474 synchronizer (the module test checks the press, the hold, the release and a short press), the PC gates, the control unit, the table of inactive EPROM words, and the power-on reset (fixed on 2026-12-12). Missing only Verification.
 
 ### memory_map.md
 
@@ -131,51 +116,9 @@ Generated, and up to date.
 
 ## Design Decisions
 
-`instruction-set-redesign.md`, `interrupts.md` and `st-zeropage.md` (apart from the syntax detail) match the circuits and the microcode.
-
-### 74191-loadsync.md
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Outdated | second paragraph | the 74191 is used in two places, XY and the SP | Also the MAR (four 74191, with the same OR gates on the loads) | add the MAR |
-| Unclear | the solution | it loads on the falling edge of the clock | With the OR, the load is on during the whole low half of the cycle: the register follows its input from the falling edge, and keeps what was there at the next rising edge. The module tests show it: if the data changes while the load is on, the register follows | "it loads while CLK is low, and keeps the value it had at the rising edge" |
-
-### alu-subops.md
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Unclear | last section | removing the ALU buffer left the CPU with 43 control bits | True on that day, but `J_REG` added `nJ_LD` and `nJ_OE` after, so it's 45 now | "43 control bits at the time (45 now, with `J_REG`)" |
-
-### jumps.md
-
-The cycles, opcodes and conditions match the microcode, and the `J_REG` part is up to date.
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Outdated | The Problem (third point), The Solution | an interrupt in the middle of the 3-instruction jump would lose the MAR | It was a good reason at the time, but the interrupts were removed since | a short note pointing to `interrupts.md` |
-| Unclear | The Solution | "since it's treated as two instructions, the microsteps are less", and later "since it is treated as 1 instruction" | It's one instruction made of two words | "one instruction in two words" |
-
-### fetch-execute-overlap.md
-
-Everything matches (step 1 always has `PC_INC`, the exceptions, the cycles).
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Unclear | comparison table | `LD reg, [XY]` | The assembler syntax is `LD REG, XY` (with brackets it doesn't assemble) | `LD reg, XY` |
-
-### st-zeropage.md
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Unclear | The Problem, The Solution Now | `LD Imm, REG` | The syntax is `LD REG, Imm` (destination first), like in `isa.md` | swap them |
+All of them match the circuits and the microcode. The details in `74191-loadsync.md` (the MAR, and how the load works), `alu-subops.md` (45 control bits now), `jumps.md` (the interrupts note, one instruction in two words), `fetch-execute-overlap.md` and `st-zeropage.md` (the syntax) were fixed on 2026-12-12.
 
 ## Planning
-
-### to-do.md
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Cleanup | Docs | check the AND row of the ALU core table | The AND row in `alu.md` says S = 110, which is what the microcode does | delete the line |
 
 ### issues.md
 
@@ -185,10 +128,7 @@ Up to date: since the jump register, only `RET` and `RETcc` lose the MAR, and th
 
 ### verification.md
 
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Outdated | Python Tests (`test_instructions.py`) | the known bugs (`ROR`, `POPF`, C and V after the logic operations) are marked as expected failures | All three were fixed on 2026-11-04 and 2026-11-07, and no test has an expected-failure marker anymore | remove the sentence about the markers |
-| Outdated | What They Found, last paragraph | the Digital tests confirm the known bugs | Same: they're fixed, and `check_cpu.py` matches the emulator with the fixes | remove the paragraph |
+Up to date since 2026-12-12 (the old bugs are gone).
 
 ## Template Sections per Module
 
@@ -196,12 +136,12 @@ The 6 sections of `doc-template.md`: overview and pinouts, architecture, control
 
 | Module doc | Overview | Pinouts | Architecture | Control | Timing | Verification | TTL mapping |
 | ---------- | :------: | :-----: | :----------: | :-----: | :----: | :----------: | :---------: |
-| `program_counter.md` | yes | no | yes | part | yes | no | no |
-| `stack_pointer.md` | yes | no | yes | yes | part | no | no |
+| `program_counter.md` | yes | no | yes | yes | yes | no | no |
+| `stack_pointer.md` | yes | no | yes | yes | yes | no | no |
 | `mar.md` | yes | no | yes | yes | yes | no | yes |
 | `statreg.md` | yes | no | yes | yes | yes | no | no |
 | `alu.md` | yes | yes | yes | yes | yes | yes | yes |
-| `regfile.md` | part | no | part | no | no | no | part |
+| `regfile.md` | yes | yes | yes | yes | yes | yes | yes |
 | `address_decoder.md` | yes | part | yes | - | no | no | part |
 | `address_buffers.md` | yes | yes | yes | yes | no | no | yes |
 | `instregister.md` | yes | part | yes | yes | yes | no | yes |
@@ -210,4 +150,4 @@ The 6 sections of `doc-template.md`: overview and pinouts, architecture, control
 | `jump_register.md` | yes | yes | part (no screenshot) | yes | yes | yes | yes |
 | MMIO | no doc yet | | | | | | |
 
-Verification is missing everywhere except `jump_register.md` and `alu.md`, but now it's an easy one: every module has its test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`. Most docs also lack a pin table, which `digital/tests/` can help with too: the header line of each test file lists every pin of the module.
+Verification is missing everywhere except `jump_register.md`, `alu.md` and `regfile.md`, but now it's an easy one: every module has its test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`. Most docs also lack a pin table, which `digital/tests/` can help with too: the header line of each test file lists every pin of the module.
