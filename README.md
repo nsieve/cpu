@@ -12,18 +12,6 @@ This isn't a textbook design: it's how I managed to think about a CPU under real
 
 This project is also my Bachelor's Thesis, so this repository holds everything in order to document it.
 
-## Motivation
-
-> What I cannot create, I do not understand. — Richard Feynman
-
-I've always been fascinated by how computers work, and I could never wrap my head around how this almost alien-like technology was built by humans. So in 2025, when I took my first Digital Electronics class, I started going deeper and deeper into the world of microarchitecture.
-
-What started as "what is a logic gate?" and "how do you build an adder?" has led me, step by step, to several CPU designs, this one being the most personal.
-
-I couldn't have done this without the many people I've watched and the books I've read along the way. I want to thank [mattbatwings](https://github.com/mattbatwings), who inspired me to build my first computer in Minecraft, and [Ben Eater](https://github.com/beneater), who showed me how these computers can be brought to life on breadboards.
-
-Having built these, I still can't say I "know about computers". If anything, every step showed me how little I know, far more than I could have imagined when I started. But instead of discouraging me, that's what keeps me going. These projects gave me a foundation to build on, and a passion I would never have found if I hadn't gone looking for it on my own. Maybe that's part of what being alive is about: there's always something more to understand.
-
 ## Overview
 
 | Feature      | SFD-8                                                                                             |
@@ -86,6 +74,18 @@ Testing:
 Running it:
 
 - [Running It](notes/running.md): the tools you need, how to generate the microcode, assemble a program and simulate it, and where everything is in the repo
+
+## Motivation
+
+> What I cannot create, I do not understand. — Richard Feynman
+
+I've always been fascinated by how computers work, and I could never wrap my head around how this almost alien-like technology was built by humans. So in 2025, when I took my first Digital Electronics class, I started going deeper and deeper into the world of microarchitecture.
+
+What started as "what is a logic gate?" and "how do you build an adder?" has led me, step by step, to several CPU designs, this one being the most personal.
+
+I couldn't have done this without the many people I've watched and the books I've read along the way. I want to thank [mattbatwings](https://github.com/mattbatwings), who inspired me to build my first computer in Minecraft, and [Ben Eater](https://github.com/beneater), who showed me how these computers can be brought to life on breadboards.
+
+Having built these, I still can't say I "know about computers". If anything, every step showed me how little I know, far more than I could have imagined when I started. But instead of discouraging me, that's what keeps me going. These projects gave me a foundation to build on, and a passion I would never have found if I hadn't gone looking for it on my own. Maybe that's part of what being alive is about: there's always something more to understand.
 
 ## Use of AI
 

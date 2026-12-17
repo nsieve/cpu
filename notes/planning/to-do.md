@@ -32,15 +32,13 @@ In Digital.
 
 ## Docs
 
-- a design-decisions doc for the new instructions: the ALU with memory (and the brackets), the auto-increments, `CALLcc` / `RETcc`, why `POP XY` is only a pseudo-instruction, the shift into carry (the 74157) and the jump register (2 chips so the direct jumps don't need the MAR)
 - new docs: the MMIO, the clock, the PS/2 keyboard, the SPI shifter and the timer
 - a design-decisions doc for the I/O choices (PS/2 shifted in by hardware, the SPI shifter, the timer instead of the stop button)
-- a design-decisions doc for `LDT` and the split IR load (why the opcode can't change in the middle of an instruction). `instregister.md` has a short version under Design Justifications
 - design-decisions docs for past changes:
 	- the memory map: RAM first (for the zero page) instead of ROM first, and the address decoder redesign
 	- the power-on race conditions
 	- the old PC and SP versions in `digital/discarded/` (less important)
-- README: the SFD-8 isn't my thesis anymore, the block diagram (from my drawing) and the status list
+- README: the block diagram (from my drawing) and the status list
 - fill in the placeholders in `picking-back-up.md`
 
 ## Cleanup

@@ -52,6 +52,7 @@ What the simulation uses, module by module. Digital uses whole gate chips in eve
 | 74161 | 4-bit counter                          |   4   | PC                                                       |
 | 74163 | 4-bit counter, synchronous clear       |   1   | CTRLUNIT (micro-PC)                                      |
 | 74377 | 8-bit register with enable             |   4   | IR 2, MMIO 2                                             |
+| 74574 | 8-bit D flip-flop register, tri-state  |   1   | J_REG                                                    |
 | 74382 | 4-bit ALU                              |   2   | ALU                                                      |
 | 74257 | Quad 2-to-1 mux, tri-state             |   2   | ALU                                                      |
 | 74157 | Quad 2-to-1 mux                        |   2   | RFILE, STATUS_REG                                        |
@@ -62,10 +63,10 @@ What the simulation uses, module by module. Digital uses whole gate chips in eve
 | 7408  | Quad AND                               |   2   | CTRLUNIT, PC                                             |
 | 7421  | Dual 4-input AND                       |   1   | ALU                                                      |
 | 7430  | 8-input NAND                           |   1   | ADDR_DEC                                                 |
-| 7432  | Quad OR                                |   3   | MMIO, PC, RFILE                                          |
+| 7432  | Quad OR                                |   4   | MMIO, PC, RFILE, J_REG                                   |
 | 7474  | Dual D flip-flop                       |   1   | RST_HARDWARE                                             |
 
-That's 80 in the simulation, plus the 7 generic gates that aren't mapped to chips yet (see below).
+That's 82 in the simulation, plus the 7 generic gates that aren't mapped to chips yet (see below).
 
 ### Everything Else
 

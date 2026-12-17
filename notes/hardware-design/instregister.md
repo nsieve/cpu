@@ -83,7 +83,7 @@ For the upper byte, outputs that are always active are exactly what I need, sinc
 
 ### Why the Two Loads Are Separate
 
-`LDT` reads a byte from a table in the ROM, and the only path from the ROM into the CPU is the IR. But the opcode in the upper byte is part of the Control Unit's address, so if it loaded too, the Control Unit would jump to a different instruction in the middle of `LDT`. With a separate load for each byte, `LDT` loads only the lower byte, and the Control Unit keeps seeing `LDT`'s opcode until it finishes (in step 2 that byte goes to A).
+`LDT` reads a byte from a table in the ROM, and the only path from the ROM into the CPU is the IR. But the opcode in the upper byte is part of the Control Unit's address, so if it loaded too, the Control Unit would jump to a different instruction in the middle of `LDT`. With a separate load for each byte, `LDT` loads only the lower byte, and the Control Unit keeps seeing `LDT`'s opcode until it finishes (in step 2 that byte goes to A). The whole story is in `design-decisions/ldt-tables.md`.
 
 ## Physical TTL Mapping
 
