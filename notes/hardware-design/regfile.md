@@ -131,7 +131,7 @@ The longest path through the register file is an ALU operation with a register (
 ## Verification
 
 - `digital/tests/RFILE_tests.txt`: storing a value in every register and reading it back through `[7:5]`, `A_LD` and `A_OE` for register 0 only, `SRC_SEL` reading `[10:8]`, XY on the address bus, XY counting up and down as one 16-bit register (across `0x12FF` / `0x1300` and `0xFFFF` / `0x0000`, and 600 steps each way), and `RST` clearing B-F but not X and Y.
-- `digital/tests/check_cpu.py`: every program runs in `CPU.dig` and in the emulator at the same time, and every register is compared in every cycle.
+- `digital/tests/check_cpu.py`: every program runs in `CPU.dig` and in the emulator at the same time, and A, X and Y are compared in every cycle. B-F aren't compared directly, but every time one of them is used it goes through the data or the address bus, which are.
 
 More about the tests in `verification.md`.
 

@@ -49,14 +49,14 @@ The SFD-8 is an accumulator machine: the [ALU](notes/hardware-design/alu.md) alw
 | [Stack Pointer](notes/hardware-design/stack_pointer.md)        | 16-bit SP, push and pop                                   |  Done   |
 | [Memory Address Register](notes/hardware-design/mar.md)        | 16-bit up/down counter                                    |  Done   |
 | [Status Register](notes/hardware-design/statreg.md)            | Z, C, N and V flags                                       |  Done   |
-| [ALU](notes/hardware-design/alu.md)                            | 8-bit ALU with two 74382                                  | Partial |
-| [Register File](notes/hardware-design/regfile.md)              | Accumulator, 7 registers and the XY pair                  | Partial |
-| [Address Decoder](notes/hardware-design/address_decoder.md)    | Chip selects for each memory region                       | Partial |
+| [ALU](notes/hardware-design/alu.md)                            | 8-bit ALU with two 74382                                  |  Done   |
+| [Register File](notes/hardware-design/regfile.md)              | Accumulator, 7 registers and the XY pair                  |  Done   |
+| [Address Decoder](notes/hardware-design/address_decoder.md)    | Chip selects for each memory region                       |  Done   |
 | [Reset](notes/hardware-design/reset.md)                        | Synchronized reset button, PC and Control Unit reset      |  Done   |
 | [Instruction Register](notes/hardware-design/instregister.md)  | 16-bit IR                                                 |  Done   |
 | [Control Unit](notes/hardware-design/controlunit.md)           | Microcode EPROMs and the micro-PC                         |  Done   |
 | [Address Buffers](notes/hardware-design/address_buffers.md)    | Hardwired `0x00` (zero page) and `0xC000` (reset vector)  |  Done   |
-| [Jump Register](notes/hardware-design/jump_register.md)        | High byte of a direct jump's target                       | Partial |
+| [Jump Register](notes/hardware-design/jump_register.md)        | High byte of a direct jump's target                       |  Done   |
 | MMIO                                                           | Memory-mapped I/O registers                               |  To do  |
 | [Timing](notes/hardware-design/timing.md)                      | The whole CPU in time: the two clock halves, the fastest clock, what to measure | Done |
 

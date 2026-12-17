@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="300" viewBox="0 0 780 300" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="780" height="300" fill="#ffffff"/>
+<path d="M 88 85 L 187 85" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 88 215 L 187 215" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 88 85 L 187 85" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 88 215 L 187 215" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="200,85 187,73 187,97" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 185.5 85 L 189 85" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linecap="butt"/>
+<polygon points="200,215 187,203 187,227" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 185.5 215 L 189 215" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linecap="butt"/>
+<rect x="60" y="30" width="28" height="240" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="74.0" y="154.68" text-anchor="middle" font-size="13" fill="#000000" transform="rotate(-90 74.0 150.0)">A15-A8</text>
+<rect x="200" y="60" width="200" height="50" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="300.0" y="81.82" text-anchor="middle" font-size="12" fill="#000000">ROM Select</text>
+<text x="300.0" y="96.82" text-anchor="middle" font-size="12" fill="#000000">A15 NAND A14</text>
+<rect x="200" y="190" width="200" height="50" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="300.0" y="211.82" text-anchor="middle" font-size="12" fill="#000000">MMIO Select</text>
+<text x="300.0" y="226.82" text-anchor="middle" font-size="12" fill="#000000">high byte = 0xBF</text>
+<rect x="480" y="125" width="160" height="50" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="560.0" y="146.82" text-anchor="middle" font-size="12" fill="#000000">RAM Select</text>
+<text x="560.0" y="161.82" text-anchor="middle" font-size="12" fill="#000000">NAND of the other two</text>
+<path d="M 400 85 L 680 85" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<text x="687" y="89.32" text-anchor="start" font-size="12" fill="#000000">nROM_CS</text>
+<path d="M 440 85 L 440 140 L 480 140" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<circle cx="440" cy="85" r="3" fill="#000000"/>
+<path d="M 400 215 L 680 215" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<text x="687" y="219.32" text-anchor="start" font-size="12" fill="#000000">nMMIO_CS</text>
+<path d="M 440 215 L 440 160 L 480 160" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<circle cx="440" cy="215" r="3" fill="#000000"/>
+<path d="M 640 150 L 680 150" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<text x="687" y="154.32" text-anchor="start" font-size="12" fill="#000000">nRAM_CS</text>
+</svg>

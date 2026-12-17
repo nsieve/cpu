@@ -14,11 +14,26 @@ At the start of the program, the Stack Pointer is loaded via software. The hardw
 
 The SP uses 4 up/down counters in order to be able to access the entire address of memory. For its outputs, and in order to connect to both the address and data bus, tri-state ICs were utilized.
 
-(missing screenshot of block diagram/abstracted design)
+<img src="../Attachments/sp_block.svg" alt="Stack Pointer Block Diagram" width="700" />
 
 <img src="../Attachments/sp_dig.png" alt="Stack Pointer" width="1000" />
 
-As seen in the diagram, x4 74191 (4-bit Synchronous Up/Down Binary Counters) and x4 74245 (8-bit Tri-State Buffers) are used. The 74191 is the actual Stack Pointer, while the buffers are used to chose between not outputing the SP to the address bus, output it directly to the address bus, or chose either the SPL or SPH to output to the data bus.
+As seen in the diagram, x4 74191 (4-bit Synchronous Up/Down Binary Counters) and x4 74245 (8-bit Tri-State Buffers) are used. The 74191 is the actual Stack Pointer, while the buffers are used to choose between not outputting the SP, outputting it to the address bus (2 of them, with `nSP_OE`), or outputting either SPL or SPH to the data bus (one each, with `nSPL_OE` and `nSPH_OE`).
+
+The four 74191s are chained like the MAR and XY: `nSP_INC` goes to `/CE` of the first one, and each chip's `/RC` goes to `/CE` of the next one, so a chip only counts when all the ones below it are at their end. They load from the address bus, not the data bus, which is how `MOV SP, MAR` and `MOV SP, XY` work. The SP has no reset, so the program has to load it before using the stack.
+
+| Pin       | Bits | Direction | Active | Function                                                 |
+| --------- | ---- | --------- | ------ | -------------------------------------------------------- |
+| `A_IN`    | 16   | in        | -      | the address bus, what the SP loads                       |
+| `A_OUT`   | 16   | tri-state | -      | to the address bus: the SP                               |
+| `D_OUT`   | 8    | tri-state | -      | to the data bus: SPL or SPH                              |
+| `nSP_INC` | 1    | in        | low    | count on the clock edge                                  |
+| `SP_DIR`  | 1    | in        | high   | the direction: 0 = up (`POP`), 1 = down (`PUSH`)         |
+| `nSP_LD`  | 1    | in        | low    | load `A_IN` while the clock is low                       |
+| `nSP_OE`  | 1    | in        | low    | put the SP on the address bus                            |
+| `nSPL_OE` | 1    | in        | low    | put SPL on the data bus                                  |
+| `nSPH_OE` | 1    | in        | low    | put SPH on the data bus                                  |
+| `CLK`     | 1    | in        | -      | the CPU clock                                            |
 
 ## Control Signals & Operation Logic
 
@@ -55,6 +70,13 @@ The Stack Pointer is first pointing to the next address to be pushed, so the fir
 Attempting to do a single-cycle `POP` is not possible, because the SP is pointing at an empty memory slot, so to solve this, the instruction is done in two steps.
 First, the pointer is adjusted by doing an increment, and on the second cycle, the RAM can read the value because it is now pointing at the last pushed data.
 It is for the exact same reason that the `PUSH` is able to be performed in one cycle that the `POP` is not.
+## Verification
+
+- `digital/tests/SP_tests.txt`: loading from the address bus and the three outputs, a push and a pop (counting down and up), and counting 600 times down and then up, with the carry going through all four 74191s.
+- `digital/tests/check_cpu.py`: every program runs in `CPU.dig` and in the emulator at the same time, and the address and data buses are compared in every cycle, so every push and pop is checked, and the RAM (with the stack in it) is compared at the end.
+
+More about the tests in `verification.md`.
+
 ## Design Justifications
 
 ### Dedicated Counters Instead of ALU Routing
@@ -69,7 +91,12 @@ Having a full 16-bit SP allows the stack to reside anywhere in the 64KB address 
 
 Although modern CPUs work with upward growth, my intention was to match standard hardware conventions, and also because the lower addresses of RAM already contain the zero page.
 
+## Physical TTL Mapping
 
+| Part                                   | Chip          | Quantity |
+| -------------------------------------- | ------------- | -------- |
+| Counter (16 bits)                      | 74191         | 4        |
+| Buffers (2 to the address bus, SPL and SPH to the data bus) | 74245 | 4 |
+| Load gating (`nSP_LD` OR CLK)          | 1 OR (7432)   | shared   |
 
-
-
+That's 8 chips. The OR gate is a generic gate in `SP.dig` for now (see `planning/issues.md`). On the breadboard it'll be a gate of a 7432 shared with other modules.

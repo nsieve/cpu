@@ -12,6 +12,8 @@ The registers A-F are cleared to 0 (`RST` goes to the reset pins of their 74173s
 
 The reset is a button. To reset the CPU, I press it and release it while the clock is running (or while I pulse the manual clock). It doesn't matter when I press it, or for how long, and there's no manual sequence to follow.
 
+<img src="../Attachments/reset_block.svg" alt="Reset Block Diagram" width="700" />
+
 ## Hardware Architecture
 
 The reset touches 6 parts of the CPU:
@@ -82,6 +84,14 @@ Everything in the reset happens on clock edges:
 | every edge in reset | the PC loads `0xC000`, the micro-PC is cleared                            |
 | first edge after the release | the PC and micro-PC load and clear one last time, then `RST` = 0    |
 | next cycle       | step 0 (fetch) of the instruction at `0xC000`                               |
+
+## Verification
+
+- `digital/tests/RST_HARDWARE_tests.txt`: the power-on reset (the inputs start at 0, like with Digital's Reset), pressing the button (nothing until the next edge), holding it, releasing it (still in reset until the next edge), and a press shorter than a clock period still being caught.
+- The other module tests check what the reset does in each module: the PC loading `0xC000` (`PC_tests.txt`), the Reset Buffer (`addr_buffer_tests.txt`), every control bit off (`CTRLUNIT_tests.txt`), and A and B-F cleared (`ALU_tests.txt`, `RFILE_tests.txt`).
+- `digital/tests/check_cpu.py`: every program starts with the reset, and the first fetch has to be at `0xC000` in step 0, like in the emulator.
+
+More about the tests in `verification.md`.
 
 ## Design Justifications
 

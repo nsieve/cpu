@@ -12,11 +12,26 @@ The MAR is split into two parts, the lower byte: MARL and the higher byte: MARH
 
 It can be loaded one byte at a time from the data bus, incremented, decremented, or driven into the address bus.
 
+<img src="../Attachments/mar_block.svg" alt="MAR Block Diagram" width="700" />
+
 ## Hardware Architecture & Data Path
 
 The MAR is built using x4 4-bit up/down counters, chained together to behave as a 16-bit counter. Parallel load inputs allow bytes to be written into MARL or MARH, which is decoded as sub-opcodes of the instruction.
 
-The tri-state buffers connect the MAR to the address bus.
+The four 74191s are chained like the SP and XY: `nMAR_INC` goes to `/CE` of the first one, and each chip's `/RC` goes to `/CE` of the next one. The MAR has no reset.
+
+The tri-state buffers (2 74245) connect the MAR to the address bus.
+
+| Pin        | Bits | Direction | Active | Function                                           |
+| ---------- | ---- | --------- | ------ | -------------------------------------------------- |
+| `D_IN`     | 8    | in        | -      | the data bus, what MARL and MARH load              |
+| `A_OUT`    | 16   | tri-state | -      | to the address bus: the MAR                        |
+| `nMARL_LD` | 1    | in        | low    | load MARL while the clock is low                   |
+| `nMARH_LD` | 1    | in        | low    | load MARH while the clock is low                   |
+| `nMAR_OE`  | 1    | in        | low    | put the MAR on the address bus                     |
+| `nMAR_INC` | 1    | in        | low    | count on the clock edge                            |
+| `MAR_DIR`  | 1    | in        | high   | the direction: 0 = up, 1 = down                    |
+| `CLK`      | 1    | in        | -      | the CPU clock                                      |
 
 <img src="../Attachments/mar_dig.png" alt="MAR" width="800" />
 
@@ -48,6 +63,13 @@ The tri-state buffers connect the MAR to the address bus.
 When counting, the MAR is synchronous and edge-triggered: its outputs change only on the rising clock edge, after the counter propagation delay `t_pd`. This is the same principle as the Stack Pointer.
 
 The load is different, because the 74191's load is asynchronous. `nMARL_LD` and `nMARH_LD` are each ORed with the clock (the 2 OR gates), so a byte only loads while the clock is low, in the second half of the cycle. During that half the MAR follows the data bus, and it keeps whatever was there when the clock goes back high. More about this in `design-decisions/74191-loadsync.md`.
+
+## Verification
+
+- `digital/tests/MAR_tests.txt`: loading each byte (and the MAR following the data bus while the load is on), counting up and down, and counting 600 times up and then 600 down, with the carry going through all four 74191s.
+- `digital/tests/check_cpu.py`: every program runs in `CPU.dig` and in the emulator at the same time, and the address bus is compared in every cycle, so every access through the MAR is checked.
+
+More about the tests in `verification.md`.
 
 ## Design Justifications
 

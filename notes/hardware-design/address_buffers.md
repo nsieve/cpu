@@ -11,6 +11,8 @@ This module has the two buffers of the CPU that don't buffer anything from anoth
 
 Both work the same way: the A side of the 74245 is tied to VCC or GND, and the output enable decides whether that value reaches the bus or not. When they are disabled, their outputs are high impedance, so they don't affect the bus at all.
 
+<img src="../Attachments/addr_buffers_block.svg" alt="Address Buffers Block Diagram" width="700" />
+
 ## Hardware Architecture
 
 <img src="../Attachments/addr_buffer_dig.png" alt="Address Buffers" width="450" />
@@ -49,6 +51,17 @@ During the reset, this buffer drives `0xC000` onto the address bus, and the PC l
 | `nRST`    | LOW          | Drives `0xC000` onto the address bus                 |
 
 `nRST` and `nHBA_OE` must never be low at the same time: both buffers would drive the upper byte (`0xC0` and `0x00`). In the CPU it can't happen, because during the reset the EPROMs are off and the pull-up keeps `nHBA_OE` high. In Digital, a short like that at start-up leaves the simulation stuck, which the module tests found (`digital/tests/addr_buffer_tests.txt`).
+
+## Timing
+
+There's no clock in this module, the buffers only follow their enables. `nRST` changes right after a clock edge (it comes from the reset synchronizer, see `reset.md`), and `nHBA_OE` comes from the EPROMs, so it settles in the first half of the step, like the rest of the control bits. The 74245 takes around 11 ns to turn on and 15 ns to turn off, which is nothing next to the EPROMs before it.
+
+## Verification
+
+- `digital/tests/addr_buffer_tests.txt`: the reset puts `0xC000` on the bus, `nHBA_OE` puts `0x00` on the high byte with the low byte coming from `AB_L` (a few values), and with both off nothing drives the bus.
+- `digital/tests/check_cpu.py`: every program starts with the reset, some use the zero page (like `main.asm` and `all_instructions.asm`), and the address bus is compared with the emulator in every cycle.
+
+More about the tests in `verification.md`.
 
 ## Physical TTL Mapping
 

@@ -23,11 +23,9 @@ On 2026-12-08 everything was checked again, after the ISA additions of 2026-11-0
 
 On 2026-12-12 these were fixed: the `nRST`/`nHBA_OE` note in `address_buffers.md`, the `PC_OE` row and the Operations of `program_counter.md`, the load timing and the steps of `stack_pointer.md`, the power-on reset in `reset.md`, the details in the design decisions, and the old bugs in `verification.md`.
 
-Nothing left says something the CPU doesn't do. What's left is missing sections and chip tables.
+Nothing left says something the CPU doesn't do. Since 2026-12-17 nothing is missing from the module docs either. The only thing left is the MMIO, which has no doc yet (it's in `to-do.md`).
 
 Fine as they are: `isa.md` (the tests check the table), `instructiondecoding.md`, `instregister.md`, `mar.md`, the two generated docs, `controlunit.md`, `address_decoder.md`, `memory_map.md`, `jump_register.md`, `interrupts.md`, `instruction-set-redesign.md`, `address_buffers.md`, `reset.md`, `verification.md` and every design-decisions doc.
-
-Verification is missing from every module doc except `jump_register.md`, `alu.md` and `regfile.md`, but that one's easy now: each module has a test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`.
 
 The README was checked on 2026-12-07, after the rewrite. Nothing to fix:
 
@@ -40,65 +38,13 @@ Not audited yet, because they came after this audit: `running.md` (the steps are
 
 ## Hardware Design
 
-### address_buffers.md
+All the module docs match their `.dig` files and the microcode, and have every section of the template (see the table at the end).
 
-Everything matches `addr_buffer.dig` (3 74245, the values, the enables, `AB_L` passing straight through). Missing only Timing and Verification.
+- `alu.md` (2026-12-08) and `regfile.md` (2026-12-12) were rewritten.
+- On 2026-12-17 the rest got what was missing: pin tables (`program_counter.md`, `stack_pointer.md`, `mar.md`, `statreg.md`, `address_decoder.md`, `instregister.md`), Verification (every doc, pointing to its `digital/tests/` file and `check_cpu.py`), Timing (`address_decoder.md`, `address_buffers.md`, and more in `program_counter.md` and `statreg.md`), the chip tables (`program_counter.md`, `stack_pointer.md`, `statreg.md`, `address_decoder.md`), a block diagram for every module (`notes/diagrams/*.py`), and every circuit image exported again from its `.dig` file (`adr_dec.png` is now `addr_dec_dig.png`, and `j_reg_dig.png` is new).
+- `regfile.md` said `check_cpu.py` compares every register, but it only compares A, X and Y (fixed on 2026-12-17).
 
-### address_decoder.md
-
-It matches `ADDR_DEC.dig` (the 3 equations, gate 3 of the 7400 free). Missing only the template sections (see the table at the end).
-
-### alu.md
-
-Rewritten on 2026-12-08: the 2 buffers, no ALU buffer to the bus, the mnemonics, INC/DEC and ROR, the flags (no borrow, logic operations only load Z and N), the accumulator and the load AND, a pin table, a block diagram (`notes/diagrams/alu.py`), the circuit exported from `ALU.dig`, Timing, Verification and the chip table. The old `alu_abs.png` and `alu_ics.png` were deleted.
-
-### regfile.md
-
-Rewritten on 2026-12-12: the decoders and their enables (with the 7404 that could go), the source mux, B-F with their reset, X and Y with the counter chain, the 4 buffers, the asynchronous load ORed with CLK, a pin table, the operations, Timing, Verification, the chip table, a block diagram (`notes/diagrams/regfile.py`) and the circuit exported from `RFILE.dig` (the old `rfile.png` was deleted). It matches `RFILE.dig` and the microcode.
-
-### controlunit.md
-
-Everything matches `CTRLUNIT.dig` and the microcode (the address bits, the 74163 with its synchronous clear, `nMPC_RST` AND `nRST`, the ROMs off during reset with every line pulled to its inactive level, HALT through ENP/ENT, 45 control bits, and the strobes gated in `nMEM.dig`).
-
-### instregister.md
-
-Fixed on 2026-12-08 (the split load, `LDT`, the second word of the direct jumps). It matches `IR.dig` and the microcode. Missing only Verification.
-
-### jump_register.md
-
-It matches `J_REG.dig` and the microcode. Missing only the screenshot (to-do).
-
-### mar.md
-
-Fixed on 2026-12-08 (what uses it, programmer-visible, the operations, the asynchronous load, the chip table). It matches `MAR.dig` and the microcode. Missing only Pinouts and Verification.
-
-### program_counter.md
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Missing | whole doc | - | A chip table: 4 74161, 4 74245, and one gate each of a 7408 and a 7432 | template section 6 |
-
-### stack_pointer.md
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Missing | whole doc | - | A chip table (4 74191, 4 74245, and the generic OR of the load, a 7432 on the breadboard) | template section 6 |
-
-### statreg.md
-
-Fixed on 2026-12-08 (the split load, the two 74173, the bit order, no reset). It matches `STATUS_REG.dig` and the microcode.
-
-| Kind | Where | It says | The circuit / code | Fix |
-| ---- | ----- | ------- | ------------------ | --- |
-| Missing | whole doc | - | A chip table (74157, 2 74173, 74245) | template section 6 |
-
-### reset.md
-
-Everything matches: the 7474 synchronizer (the module test checks the press, the hold, the release and a short press), the PC gates, the control unit, the table of inactive EPROM words, and the power-on reset (fixed on 2026-12-12). Missing only Verification.
-
-### memory_map.md
-
-It matches `ADDR_DEC.dig`, `MMIO.dig` and how the programs use the RAM.
+`memory_map.md` matches `ADDR_DEC.dig`, `MMIO.dig` and how the programs use the RAM.
 
 ## Instruction Set
 
@@ -136,18 +82,18 @@ The 6 sections of `doc-template.md`: overview and pinouts, architecture, control
 
 | Module doc | Overview | Pinouts | Architecture | Control | Timing | Verification | TTL mapping |
 | ---------- | :------: | :-----: | :----------: | :-----: | :----: | :----------: | :---------: |
-| `program_counter.md` | yes | no | yes | yes | yes | no | no |
-| `stack_pointer.md` | yes | no | yes | yes | yes | no | no |
-| `mar.md` | yes | no | yes | yes | yes | no | yes |
-| `statreg.md` | yes | no | yes | yes | yes | no | no |
+| `program_counter.md` | yes | yes | yes | yes | yes | yes | yes |
+| `stack_pointer.md` | yes | yes | yes | yes | yes | yes | yes |
+| `mar.md` | yes | yes | yes | yes | yes | yes | yes |
+| `statreg.md` | yes | yes | yes | yes | yes | yes | yes |
 | `alu.md` | yes | yes | yes | yes | yes | yes | yes |
 | `regfile.md` | yes | yes | yes | yes | yes | yes | yes |
-| `address_decoder.md` | yes | part | yes | - | no | no | part |
-| `address_buffers.md` | yes | yes | yes | yes | no | no | yes |
-| `instregister.md` | yes | part | yes | yes | yes | no | yes |
-| `controlunit.md` | yes | yes | yes | yes | yes | no | yes |
-| `reset.md` | yes | yes | yes | yes | yes | no | yes |
-| `jump_register.md` | yes | yes | part (no screenshot) | yes | yes | yes | yes |
+| `address_decoder.md` | yes | yes | yes | - | yes | yes | yes |
+| `address_buffers.md` | yes | yes | yes | yes | yes | yes | yes |
+| `instregister.md` | yes | yes | yes | yes | yes | yes | yes |
+| `controlunit.md` | yes | yes | yes | yes | yes | yes | yes |
+| `reset.md` | yes | yes | yes | yes | yes | yes | yes |
+| `jump_register.md` | yes | yes | yes | yes | yes | yes | yes |
 | MMIO | no doc yet | | | | | | |
 
-Verification is missing everywhere except `jump_register.md`, `alu.md` and `regfile.md`, but now it's an easy one: every module has its test file in `digital/tests/` (`MODULE_tests.txt`, all passing), so each doc can point to it and to `verification.md`. Most docs also lack a pin table, which `digital/tests/` can help with too: the header line of each test file lists every pin of the module.
+`address_decoder.md` has no control signals (it's only gates on the address bus).

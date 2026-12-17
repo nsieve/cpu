@@ -8,6 +8,8 @@ The PC loads from the address bus, so the whole target has to be on the bus at o
 
 Before `J_REG`, the direct jumps used the MAR for this, so they overwrote it, and they took one more cycle (see `design-decisions/jumps.md`).
 
+<img src="../Attachments/j_reg_block.svg" alt="Jump Register Block Diagram" width="700" />
+
 ## Hardware Architecture
 
 | Pin      | Direction | Function                                       |
@@ -23,6 +25,8 @@ It's a 74574 (8 D flip-flops with tri-state outputs) and one OR gate of a 7432. 
 The 74574 has no load enable: it loads on every rising edge of its clock. So its clock is `CLK OR nJ_LD`. While `nJ_LD` is high, the clock stays high and nothing loads. While it's low, the clock follows `CLK`, and the 74574 loads the data bus on the rising edge at the end of the step, together with every other register.
 
 In `CPU.dig`, `AH_BUS` goes into the upper half of a splitter whose lower half isn't connected, so `J_REG` only drives the high byte of the address bus.
+
+<img src="../Attachments/j_reg_dig.png" alt="Jump Register in Digital" width="600" />
 
 ## Timing
 

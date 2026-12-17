@@ -9,9 +9,25 @@ The two bytes are used in different ways:
 - The upper byte `[15:8]` (the opcode) is always being output, because the Control Unit needs it in every step to know what to do.
 - The lower byte `[7:0]` (the immediate) can do three things: output nothing, output to the data bus (for immediates like `MOV REG, Imm`), or output to the lower byte of the address bus (for the zero-page instructions, together with the Address High Buffer in `address_buffers.md`, which forces the upper byte to `0x00`, and for the last step of the direct jumps, together with `J_REG`).
 
+<img src="../Attachments/ir_block.svg" alt="Instruction Register Block Diagram" width="700" />
+
 ## Hardware Architecture
 
 The IR is made of 2 74377, 8-bit registers, one for each byte, each with its own load signal. The lower byte also has 2 74245 buffers, one towards the data bus and one towards the address bus.
+
+| Pin       | Bits | Direction | Active | Function                                                 |
+| --------- | ---- | --------- | ------ | -------------------------------------------------------- |
+| `ROM_IN`  | 16   | in        | -      | the word from the ROM (the whole data bus of the ROMs)   |
+| `nIRH_LD` | 1    | in        | low    | load the upper byte on the clock edge                    |
+| `nIRL_LD` | 1    | in        | low    | load the lower byte on the clock edge                    |
+| `nIRD_OE` | 1    | in        | low    | put the lower byte on the data bus                       |
+| `nIRA_OE` | 1    | in        | low    | put the lower byte on the lower byte of the address bus  |
+| `CLK`     | 1    | in        | -      | the CPU clock                                            |
+| `[15:11]` | 5    | out       | -      | the base opcode, always on                               |
+| `[10:8]`  | 3    | out       | -      | the subOp or Rdst, always on                             |
+| `[7:5]`   | 3    | out       | -      | Rsrc, always on                                          |
+| `[0:7]`   | 8    | tri-state | -      | to the data bus: the lower byte                          |
+| `AB`      | 8    | tri-state | -      | to the lower byte of the address bus: the lower byte     |
 
 <img src="../Attachments/ir_dig.png" alt="Instruction Register" width="800" />
 
@@ -49,6 +65,13 @@ The connections in the simulation are made with tunnels, so the schematic is not
 ## Timing
 
 The 74377 loads on the rising clock edge, and only when its load signal (`nIRH_LD` or `nIRL_LD`) is low. This means the new instruction is only in the IR at the end of step 0, so during the fetch the Control Unit still sees the previous opcode. That's why step 0 has to be the same for every instruction (more about this in `controlunit.md`).
+
+## Verification
+
+- `digital/tests/IR_tests.txt`: loading a word and its fields, loading only the low byte (`LDT`, the opcode doesn't change) and only the high byte, every bit on its own, and random words with both loads and with each one alone.
+- `digital/tests/check_cpu.py`: every program runs in `CPU.dig` and in the emulator at the same time, and the IR is compared in every cycle.
+
+More about the tests in `verification.md`.
 
 ## Design Justifications
 

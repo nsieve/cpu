@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="0" y="0" width="840" height="340" fill="#ffffff"/>
+<path d="M 260 90 L 447 90" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 260 150 L 447 150" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 400 230 L 447 230" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 620 160 L 707 160" fill="none" stroke="#000000" stroke-width="12" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 260 90 L 447 90" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 260 150 L 447 150" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 400 230 L 447 230" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<path d="M 620 160 L 707 160" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linejoin="miter" stroke-linecap="butt"/>
+<polygon points="460,90 447,78 447,102" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 445.5 90 L 449 90" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linecap="butt"/>
+<polygon points="460,150 447,138 447,162" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 445.5 150 L 449 150" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linecap="butt"/>
+<polygon points="460,230 447,218 447,242" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 445.5 230 L 449 230" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linecap="butt"/>
+<polygon points="720,160 707,148 707,172" fill="#ffffff" stroke="#000000" stroke-width="1.3" stroke-linejoin="miter"/>
+<path d="M 705.5 160 L 709 160" fill="none" stroke="#ffffff" stroke-width="9.4" stroke-linecap="butt"/>
+<rect x="460" y="50" width="160" height="220" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="540.0" y="148.43" text-anchor="middle" font-size="13" fill="#000000">Microcode</text>
+<text x="540.0" y="164.68" text-anchor="middle" font-size="13" fill="#000000">3 EPROMs</text>
+<text x="540.0" y="180.93" text-anchor="middle" font-size="13" fill="#000000">(64K x 16 each)</text>
+<path d="M 540 22 L 540 50" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<text x="540" y="16.96" text-anchor="middle" font-size="11" fill="#000000">Output enable: nRST</text>
+<text x="250" y="94.32" text-anchor="end" font-size="12" fill="#000000">Opcode (IR [15:8])</text>
+<text x="420" y="77.96" text-anchor="middle" font-size="11" fill="#000000">A7-A0</text>
+<text x="250" y="154.32" text-anchor="end" font-size="12" fill="#000000">Z, C, N, V (Status Register)</text>
+<text x="420" y="137.96" text-anchor="middle" font-size="11" fill="#000000">A15-A12</text>
+<rect x="260" y="200" width="140" height="60" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="330.0" y="226.56" text-anchor="middle" font-size="13" fill="#000000">Micro-PC</text>
+<text x="330.0" y="242.81" text-anchor="middle" font-size="13" fill="#000000">(74163)</text>
+<path d="M 230 215 L 260 215" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<text x="225" y="218.96" text-anchor="end" font-size="11" fill="#000000">Clear: nMPC_RST AND nRST</text>
+<path d="M 230 245 L 260 245" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+<text x="225" y="248.96" text-anchor="end" font-size="11" fill="#000000">Count: nHALT</text>
+<text x="428" y="215.96" text-anchor="middle" font-size="11" fill="#000000">A11-A8</text>
+<text x="727" y="158.32" text-anchor="start" font-size="12" fill="#000000">45 control bits</text>
+<text x="727" y="172.96" text-anchor="start" font-size="11" fill="#000000">(to every module)</text>
+<rect x="630" y="230" width="130" height="44" fill="#ffffff" stroke="#000000" stroke-width="1.3"/>
+<text x="695.0" y="256.32" text-anchor="middle" font-size="12" fill="#000000">Pull Resistors</text>
+<path d="M 695 230 L 695 168" fill="none" stroke="#000000" stroke-width="1.3" marker-end="url(#tip)"/>
+</svg>
