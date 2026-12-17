@@ -49,8 +49,8 @@ The SFD-8 is an accumulator machine: the [ALU](notes/hardware-design/alu.md) alw
 | [Stack Pointer](notes/hardware-design/stack_pointer.md)        | 16-bit SP, push and pop                                   |  Done   |
 | [Memory Address Register](notes/hardware-design/mar.md)        | 16-bit up/down counter                                    |  Done   |
 | [Status Register](notes/hardware-design/statreg.md)            | Z, C, N and V flags                                       |  Done   |
-| [ALU](notes/hardware-design/alu.md)                            | 8-bit ALU with two 74382                                  |  Done   |
-| [Register File](notes/hardware-design/regfile.md)              | Accumulator, 7 registers and the XY pair                  |  Done   |
+| [ALU](notes/hardware-design/alu.md)                            | The accumulator and the 8-bit ALU (two 74382)             |  Done   |
+| [Register File](notes/hardware-design/regfile.md)              | 7 registers (B-F, X, Y), X and Y also as the XY pointer   |  Done   |
 | [Address Decoder](notes/hardware-design/address_decoder.md)    | Chip selects for each memory region                       |  Done   |
 | [Reset](notes/hardware-design/reset.md)                        | Synchronized reset button, PC and Control Unit reset      |  Done   |
 | [Instruction Register](notes/hardware-design/instregister.md)  | 16-bit IR                                                 |  Done   |

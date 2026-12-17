@@ -111,7 +111,7 @@ The CPU needs 45 control bits. Each EPROM outputs 16, so 2 would only give 32, a
 | ---------- | --------------------------- | -------- |
 | Micro-PC   | 74163                       | 1        |
 | Microcode  | 27C1024 (64K x 16 EPROM)    | 3        |
-| Control line pulls | resistor networks (41 lines) | 5-6 |
+| Control line pulls | resistor networks (45 lines) | 6-7 |
 | Reset gates | 1 AND (7408) | shared |
 
 The 27C1024 matches the simulation exactly: 16 address bits and 16 outputs, so the same 3 hex files from `crom_programmer.py` go straight into the chips. It's a UV-erasable EPROM, so reprogramming it means erasing it under UV light first, and the programmer has to support it.

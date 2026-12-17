@@ -103,7 +103,9 @@ At first, the PC used 2 XOR gates: `nPC_LD` XOR `RST` and `PC_OE` XOR `RST`. It 
 
 The micro-PC's clear is synchronous, so in the first cycle of the reset, the micro-PC is still in whatever step the CPU was in when I pressed the button, and the EPROMs keep outputting that step. If that step had something else driving the address bus (the MAR, XY, the SP or the zero page), it would short with the Reset Buffer. In the simulation this gave a random error, depending on which instruction was running when I pressed reset.
 
-Turning off the EPROMs during the reset means no control bit can be active, from the very first cycle. It also protects the RAM, since `MEM_WR` can't be active either. The cost is the pull resistors on the 45 control lines.
+Turning off the EPROMs during the reset means no control bit can be active, from the very first cycle. It also protects the RAM, since `MEM_WR` can't be active either. The cost is the pull resistors on the 45 control lines: 28 pull-ups (the active-low bits) and 17 pull-downs. The 3 unused outputs of EPROM 3 aren't connected to anything, so they don't need one.
+
+Four of those lines wouldn't strictly need a pull, because the reset already overrides them: `nPC_LD` and `nMPC_RST` go through an AND with `nRST`, `PC_OE` through an OR with `RST`, and `nHALT` doesn't matter while the micro-PC is being cleared. They get one anyway, because a floating CMOS input can oscillate and draw current even when the gate's output doesn't depend on it.
 
 ### Why Synchronize the Button
 
@@ -136,8 +138,8 @@ The simulation already does this: in `CPU.dig` the button is ANDed with Digital'
 | Reset synchronizer        | 7474                    | 1        |
 | PC reset gates            | 1 AND (7408), 1 OR (7432) | shared |
 | Micro-PC clear            | 1 AND (7408)            | shared |
-| Control line pulls        | resistor networks (41 lines) | 5-6 |
+| Control line pulls        | resistor networks (45 lines) | 6-7 |
 | Reset Buffer              | 74245 (see `address_buffers.md`) | 2 |
 | Power-on reset            | 74HC14 (1 of its 6 inverters), a resistor and a capacitor | 1 |
 
-The gates are shared with other modules on the breadboard, so they're not counted as full chips here. Apart from the 74HC14 of the power-on reset, no inverters are needed: the 7474 outputs both `RST` and `nRST`, so every module takes the polarity it needs straight from it.
+The gates are shared with other modules on the breadboard, so they're not counted as full chips here. The pull-ups and the pull-downs can't share a bussed network (its common pin goes to VCC or to GND), so the 45 lines take 6 networks of 9 resistors (4 for the pull-ups, 2 for the pull-downs) or 7 of 8. Apart from the 74HC14 of the power-on reset, no inverters are needed: the 7474 outputs both `RST` and `nRST`, so every module takes the polarity it needs straight from it.

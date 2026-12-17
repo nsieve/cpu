@@ -32,7 +32,6 @@ In Digital.
 
 ## Docs
 
-- the items left in `docs-audit.md`
 - a design-decisions doc for the new instructions: the ALU with memory (and the brackets), the auto-increments, `CALLcc` / `RETcc`, why `POP XY` is only a pseudo-instruction, the shift into carry (the 74157) and the jump register (2 chips so the direct jumps don't need the MAR)
 - new docs: the MMIO, the clock, the PS/2 keyboard, the SPI shifter and the timer
 - a design-decisions doc for the I/O choices (PS/2 shifted in by hardware, the SPI shifter, the timer instead of the stop button)
@@ -46,7 +45,6 @@ In Digital.
 
 ## Cleanup
 
-- delete `docs-audit.md` once everything in it is fixed
 - `issues.md` with only the limitations left
 - every test passing (`programs/tests`, `digital/tests/run_module_tests.py`, `digital/tests/check_cpu.py`)
 - (once most documentation is finished) change the folder system to have each module its own folder with the notes, images and its real hardware implementation, datasheets, etc.

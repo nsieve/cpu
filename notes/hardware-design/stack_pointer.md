@@ -61,8 +61,6 @@ On the rising clock edge, the RAM latches the incoming register data simultaneou
 This happens because of the physical propagation delay (t_pd) of the 74HC191. Static RAM architectures have an address hold time requirement (t_h) of 0 ns relative to the active write edge. Because the 74HC191 has a propagation delay between 31 ns and 38 ns (at Vcc = 4.5V), the address remains driven on the bus well after the memory write cycle completes, completing safely the operation.
 This only works because `MEM_WR` is gated with the clock, so the write ends right at the rising edge. Without the gating, the write would last until the EPROM outputs change, an access time after the edge, when the SP has already changed (see `design-decisions/memory-strobes.md`).
 
-<img src="../Attachments/sp_vw.png" alt="Stack Pointer" width="400" />
-
 ### POP (2 Steps)
 
 The Stack Pointer is first pointing to the next address to be pushed, so the first thing that must be done is increment the SP, and on the next cycle, the RAM is read and copied to a register. That means the stack is LIFO (Last-in-First-Out).
