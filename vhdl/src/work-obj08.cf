@@ -1,0 +1,4 @@
+v 4
+file . "alu382.vhd" "2f16b43e3cb86fa6f5d0b99b5160a8e1f6be8a85" "20261219102912.617":
+  entity alu382 at 3( 73) + 0 on 15;
+  architecture rtl of alu382 at 17( 403) + 0 on 16;

@@ -1,3 +1,8 @@
 .obsidian/
 .DS_Store
 __pycache__/
+
+# VHDL build output
+vhdl/build/
+*.ghw
+vhdl/*_tb
