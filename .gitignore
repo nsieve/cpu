@@ -6,3 +6,5 @@ __pycache__/
 vhdl/build/
 *.ghw
 vhdl/*_tb
+vhdl/**/*.o
+vhdl/**/*.cf
